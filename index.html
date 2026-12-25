@@ -1,0 +1,1929 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کدکده | صفر تا صد جاوااسکریپت</title>
+<meta name="description" content="آکادمی تعاملی و مصور آموزش جاوااسکریپت از صفر تا صد: درس‌های کتابی، آزمون فصل‌ها و بازی‌های هیجانی.">
+<meta name="theme-color" content="#060914">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060914;
+  --panel:rgba(255,255,255,.045);
+  --panel-strong:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.1);
+  --line-strong:rgba(255,255,255,.2);
+  --text:#e9edf7;
+  --muted:#9aa6c0;
+  --dim:#6f7c99;
+  --violet:#8b5cf6;
+  --indigo:#6366f1;
+  --cyan:#22d3ee;
+  --amber:#fbbf24;
+  --pink:#f472b6;
+  --green:#34d399;
+  --red:#fb7185;
+  --grad:linear-gradient(120deg,#8b5cf6,#22d3ee 58%,#34d399);
+  --radius:20px;
+  --shadow:0 26px 60px -24px rgba(0,0,0,.85);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;color:var(--text);
+  font-family:"Vazirmatn",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:
+    radial-gradient(1100px 620px at 88% -12%, #221a63 0%, transparent 62%),
+    radial-gradient(900px 520px at 4% 2%, #07303f 0%, transparent 58%),
+    radial-gradient(700px 500px at 50% 110%, #1a1038 0%, transparent 60%),
+    var(--bg);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{margin:0;line-height:1.45;font-weight:800}
+p{margin:0}
+a{color:inherit}
+button{font-family:inherit}
+::selection{background:rgba(139,92,246,.45);color:#fff}
+.hidden{display:none !important}
+
+/* ---------- animated background ---------- */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#bg-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.6}
+.blob{position:absolute;border-radius:50%;filter:blur(100px);opacity:.3;animation:drift 26s ease-in-out infinite alternate}
+.blob-1{width:460px;height:460px;background:#7c3aed;top:-140px;inset-inline-start:-100px}
+.blob-2{width:380px;height:380px;background:#06b6d4;bottom:-120px;inset-inline-end:-80px;animation-delay:-8s}
+.blob-3{width:300px;height:300px;background:#db2777;top:42%;inset-inline-start:52%;opacity:.16;animation-delay:-15s}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(60px,-40px,0) scale(1.15)}}
+.grid-overlay{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(circle at 50% 20%,#000 0%,transparent 78%)}
+#app{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
+.container{width:100%;max-width:1180px;margin:0 auto;padding:0 22px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;direction:ltr;unicode-bidi:isolate}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(6,9,20,.78);backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
+.topbar-inner{display:flex;align-items:center;gap:16px;height:72px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0}
+.brand-mark{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(140deg,#a78bfa,#22d3ee);color:#070b18;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:14px;box-shadow:0 12px 30px -10px rgba(139,92,246,.9);transition:transform .3s}
+.brand:hover .brand-mark{transform:rotate(-6deg) scale(1.05)}
+.brand-text b{display:block;font-size:17px;letter-spacing:-.2px}
+.brand-text small{display:block;color:var(--muted);font-size:11px;margin-top:1px}
+.nav{display:flex;gap:3px;flex:1;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{padding:9px 14px;border-radius:12px;color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:500;white-space:nowrap;transition:.18s}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.nav a.active{color:#fff;background:rgba(139,92,246,.2);box-shadow:inset 0 0 0 1px rgba(139,92,246,.4)}
+.topbar-side{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.xp-pill{display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:12px;color:#dbe3f7}
+.xp-pill b{font-family:"JetBrains Mono",monospace;color:var(--amber);font-size:12.5px}
+.avatar-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line-strong);background:linear-gradient(140deg,#312e81,#0e7490);color:#fff;font-size:18px;display:grid;place-items:center;cursor:pointer;transition:.2s}
+.avatar-btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px -10px rgba(34,211,238,.8)}
+
+/* ---------- buttons / chips ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:14px;border:1px solid transparent;background:rgba(255,255,255,.07);color:#fff;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.11)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-primary{background:linear-gradient(120deg,#7c3aed,#6366f1 52%,#06b6d4);box-shadow:0 16px 36px -14px rgba(124,58,237,.95)}
+.btn-primary:hover{background:linear-gradient(120deg,#8b5cf6,#818cf8 52%,#22d3ee);box-shadow:0 20px 44px -12px rgba(34,211,238,.6)}
+.btn-ghost{background:transparent;border-color:var(--line-strong);color:#dbe3f7}
+.btn-ghost:hover{background:rgba(255,255,255,.07)}
+.btn-block{width:100%}
+.btn-sm{padding:8px 14px;font-size:12.5px;border-radius:11px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:12.5px;color:#cbd5f5}
+.chip b{color:#fff}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:600;background:rgba(139,92,246,.16);color:#c4b5fd;border:1px solid rgba(139,92,246,.3)}
+
+/* ---------- cards ---------- */
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.card-pad{padding:22px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:38px 0 18px}
+.section-head h2{font-size:clamp(20px,2.4vw,26px)}
+.section-head p{color:var(--muted);font-size:13px;margin-top:6px}
+.section-head .link{color:#a5b4fc;text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap}
+.section-head .link:hover{color:#fff}
+
+/* ---------- login ---------- */
+.login{flex:1;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;max-width:1140px;margin:0 auto;padding:52px 24px 64px;width:100%}
+.login-hero .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#a5b4fc;background:rgba(99,102,241,.12);border:1px solid rgba(99,102,241,.32);padding:7px 13px;border-radius:999px;margin-bottom:18px}
+.login-hero h1{font-size:clamp(31px,4.3vw,50px);line-height:1.28;letter-spacing:-.5px}
+.login-hero p.lead{color:var(--muted);font-size:15.5px;line-height:2;margin-top:16px;max-width:46ch}
+.feature-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.hero3d-wrap{position:relative;height:210px;margin-top:26px;border-radius:22px;border:1px solid var(--line);background:radial-gradient(circle at 50% 50%,rgba(139,92,246,.16),transparent 70%);overflow:hidden}
+#hero3d{width:100%;height:100%;display:block}
+.hero3d-label{position:absolute;inset-inline-start:16px;bottom:12px;font-family:"JetBrains Mono",monospace;font-size:11px;color:#7dd3fc;direction:ltr}
+.login-card{padding:30px;border-radius:26px}
+.login-card h2{font-size:21px;margin-bottom:6px}
+.login-card .sub{color:var(--muted);font-size:13px;margin-bottom:22px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:7px}
+.field input{width:100%;padding:13px 15px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:#fff;font-family:inherit;font-size:14px;outline:none;transition:.2s}
+.field input:focus{border-color:rgba(139,92,246,.75);box-shadow:0 0 0 4px rgba(139,92,246,.16);background:rgba(255,255,255,.08)}
+.field .hint{font-size:11px;color:var(--dim);margin-top:6px}
+.login-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;font-size:12px;color:var(--muted)}
+.link-btn{background:none;border:0;color:#a5b4fc;font-size:12.5px;font-weight:600;cursor:pointer;padding:4px 0}
+.link-btn:hover{color:#fff;text-decoration:underline}
+.avatars{display:flex;gap:8px;margin-bottom:18px}
+.avatar-pick{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:19px;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.avatar-pick.on{border-color:#a78bfa;background:rgba(139,92,246,.24);transform:scale(1.06)}
+
+/* ---------- hero dashboard ---------- */
+.page{padding:30px 0 70px;flex:1}
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:34px;background:linear-gradient(120deg,rgba(124,58,237,.24),rgba(6,182,212,.12) 55%,rgba(16,185,129,.1));border:1px solid rgba(139,92,246,.28)}
+.hero:after{content:"";position:absolute;inset:auto -80px -140px auto;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.35),transparent 70%);filter:blur(20px)}
+.hero-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.hero h1{font-size:clamp(24px,3.3vw,38px);line-height:1.35;max-width:22ch;letter-spacing:-.4px}
+.hero p{color:#c7d2ea;font-size:14.5px;line-height:2;margin-top:12px;max-width:52ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:2}
+.hero-stats{display:flex;flex-wrap:wrap;gap:18px;margin-top:26px;position:relative;z-index:2}
+.hero-stat{min-width:96px}
+.hero-stat b{display:block;font-size:22px;font-family:"JetBrains Mono",monospace;color:#fff}
+.hero-stat span{font-size:11.5px;color:#b6c2dd}
+.hero-badge{position:absolute;inset-inline-end:30px;top:28px;font-size:64px;filter:drop-shadow(0 16px 30px rgba(34,211,238,.45));animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.stat{padding:16px 18px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.stat .top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11.5px}
+.stat b{display:block;font-size:24px;margin-top:8px;font-family:"JetBrains Mono",monospace}
+.stat .bar{height:5px;border-radius:99px;background:rgba(255,255,255,.09);margin-top:12px;overflow:hidden}
+.stat .bar i{display:block;height:100%;border-radius:99px;background:var(--grad);transition:width .6s}
+
+/* ---------- chapter cards ---------- */
+.chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:16px}
+.chapter-card{position:relative;padding:20px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s;overflow:hidden;text-align:start;color:inherit;display:block;text-decoration:none;width:100%}
+.chapter-card:hover{transform:translateY(-4px);border-color:rgba(139,92,246,.5);box-shadow:0 24px 44px -26px rgba(124,58,237,.9)}
+.chapter-card .glow{position:absolute;inset-inline-end:-40px;top:-40px;width:130px;height:130px;border-radius:50%;filter:blur(40px);opacity:.4;background:var(--accent,#8b5cf6)}
+.chapter-card .head{display:flex;align-items:center;gap:12px;margin-bottom:14px;position:relative}
+.icon-tile{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,.07);border:1px solid var(--line);flex-shrink:0}
+.chapter-card h3{font-size:15.5px}
+.chapter-card .meta{font-size:11.5px;color:var(--muted);margin-top:3px}
+.chapter-card p{color:var(--muted);font-size:12.5px;line-height:1.9;min-height:44px}
+.chapter-card .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.chapter-card .done{font-size:11px;color:var(--green);display:flex;align-items:center;gap:5px}
+.chapter-card .num{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--dim)}
+.progress{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:14px}
+.progress i{display:block;height:100%;background:var(--grad);border-radius:99px;transition:width .5s}
+
+/* ---------- games ---------- */
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.game-card{position:relative;padding:24px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));overflow:hidden;transition:transform .2s,border-color .2s}
+.game-card:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.45)}
+.game-card .emoji{font-size:34px;margin-bottom:12px;display:block}
+.game-card h3{font-size:16.5px}
+.game-card p{color:var(--muted);font-size:12.5px;line-height:1.9;margin:8px 0 16px;min-height:46px}
+.game-card .best{font-size:11.5px;color:var(--amber);display:flex;align-items:center;gap:6px}
+.game-card .actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+
+/* ---------- learn ---------- */
+.learn-layout{display:grid;grid-template-columns:286px minmax(0,1fr);gap:24px;align-items:start}
+.side-card{position:sticky;top:96px;padding:14px;border-radius:18px}
+.side-title{font-size:11.5px;color:var(--dim);padding:8px 10px;letter-spacing:.4px}
+.side-list{display:flex;flex-direction:column;gap:2px;max-height:62vh;overflow:auto}
+.side-item{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;cursor:pointer;color:var(--muted);font-size:13px;text-decoration:none;transition:.16s;border:1px solid transparent}
+.side-item:hover{background:rgba(255,255,255,.05);color:#fff}
+.side-item.active{background:rgba(139,92,246,.16);border-color:rgba(139,92,246,.35);color:#fff}
+.side-item .n{width:26px;height:26px;border-radius:9px;background:rgba(255,255,255,.07);display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-size:11px;flex-shrink:0}
+.side-item.done .n{background:rgba(52,211,153,.2);color:#6ee7b7}
+.lesson{padding:28px;border-radius:22px}
+.lesson-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.lesson-head h1{font-size:clamp(21px,2.6vw,28px)}
+.lesson-head .sub{color:var(--muted);font-size:12.5px;margin-top:6px}
+.lesson-section{padding:20px 0;border-bottom:1px dashed rgba(255,255,255,.1)}
+.lesson-section:last-of-type{border-bottom:0}
+.lesson-section h3{font-size:16.5px;display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.lesson-section h3 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent,#8b5cf6);box-shadow:0 0 12px var(--accent,#8b5cf6);flex-shrink:0}
+.lesson-section p{color:#c3cde3;font-size:14px;line-height:2.05;margin-bottom:10px}
+.code-block{margin:14px 0;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:#080c18;overflow:hidden}
+.code-head{display:flex;align-items:center;gap:7px;padding:9px 13px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.08)}
+.code-head .dots{display:flex;gap:5px}
+.code-head .dots i{width:9px;height:9px;border-radius:50%;display:block}
+.code-head .dots i:nth-child(1){background:#fb7185}
+.code-head .dots i:nth-child(2){background:#fbbf24}
+.code-head .dots i:nth-child(3){background:#34d399}
+.code-head .file{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--dim);margin-inline-start:4px}
+.copy-btn{margin-inline-start:auto;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--muted);font-size:11px;padding:4px 9px;border-radius:8px;cursor:pointer;transition:.18s}
+.copy-btn:hover{color:#fff;background:rgba(255,255,255,.12)}
+.code-block pre{margin:0;padding:16px;overflow:auto;direction:ltr;text-align:left}
+.code-block code{font-family:"JetBrains Mono",monospace;font-size:12.8px;line-height:1.85;color:#d7e3ff;white-space:pre}
+.code-out{display:flex;align-items:flex-start;gap:9px;padding:10px 14px;background:rgba(52,211,153,.07);border-top:1px solid rgba(52,211,153,.2);font-size:12px;color:#a7f3d0}
+.code-out b{color:#6ee7b7;font-weight:700;white-space:nowrap}
+.code-out span{font-family:"JetBrains Mono",monospace;direction:ltr;text-align:left;white-space:pre-wrap}
+.tip{display:flex;gap:10px;padding:13px 15px;border-radius:13px;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.24);font-size:12.8px;color:#fde68a;line-height:1.9;margin-top:12px}
+.tip b{color:#fcd34d}
+.lesson-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.lesson-actions{display:flex;flex-wrap:wrap;gap:10px}
+
+/* ---------- book ---------- */
+.book-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.book-toolbar .group{display:flex;gap:8px;flex-wrap:wrap}
+.book-stage{perspective:2200px;max-width:860px;margin:0 auto}
+.book-page{position:relative;min-height:520px;padding:44px 46px;border-radius:8px 20px 20px 8px;background:linear-gradient(180deg,#f7f2e6,#efe6d2);color:#22252e;box-shadow:0 40px 80px -30px rgba(0,0,0,.9),inset 0 0 60px rgba(120,90,40,.12);transform-style:preserve-3d;transform-origin:left center;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.book-page.flip{transform:rotateY(-18deg) scale(.98);opacity:.25}
+.book-page:before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:26px;background:linear-gradient(90deg,rgba(80,55,20,.18),transparent);border-radius:8px 0 0 8px}
+.book-page .page-tag{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#7a6a4c;letter-spacing:.4px;margin-bottom:18px}
+.book-page h2{font-size:clamp(22px,2.8vw,30px);color:#1b1d26;margin-bottom:6px}
+.book-page .chapter-label{font-size:12px;color:#8a7550;margin-bottom:20px}
+.book-page p{font-size:15px;line-height:2.15;color:#2e3240;margin-bottom:13px;text-align:justify}
+.book-page .page-code{margin:18px 0;border-radius:10px;background:#1b2030;padding:14px 16px;direction:ltr;text-align:left;overflow:auto}
+.book-page .page-code code{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:#dbeafe;white-space:pre}
+.book-page .page-tip{margin-top:16px;padding:12px 14px;border-radius:10px;background:rgba(180,140,60,.14);border-inline-start:3px solid #b98a2e;font-size:12.5px;color:#5d4a24;line-height:1.9}
+.book-page .page-foot{position:absolute;inset-inline:46px;bottom:20px;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#8a7550;font-family:"JetBrains Mono",monospace}
+.book-page textarea,.book-page input.book-edit-title{width:100%;font-family:inherit;font-size:14px;line-height:2;border-radius:10px;border:1px dashed #c3b391;background:rgba(255,255,255,.6);color:#22252e;padding:10px 12px;resize:vertical}
+.book-page input.book-edit-title{font-size:18px;font-weight:800;margin-bottom:10px}
+.book-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px}
+.book-controls .pager{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted);min-width:78px;text-align:center}
+
+/* ---------- games screens ---------- */
+.game-shell{padding:26px;border-radius:22px}
+.game-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
+.game-top h1{font-size:clamp(20px,2.4vw,26px)}
+.game-top .sub{color:var(--muted);font-size:12.5px;margin-top:5px}
+.hud{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.hud .item{flex:1;min-width:92px;padding:11px 14px;border-radius:13px;background:var(--panel);border:1px solid var(--line)}
+.hud .item span{display:block;font-size:10.5px;color:var(--muted)}
+.hud .item b{font-family:"JetBrains Mono",monospace;font-size:19px}
+.stage-picker{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.stage-btn{padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer;text-align:start;transition:.2s;flex:1;min-width:150px}
+.stage-btn:hover{border-color:rgba(34,211,238,.5);color:#fff}
+.stage-btn.active{border-color:rgba(139,92,246,.7);background:rgba(139,92,246,.18);color:#fff}
+.stage-btn b{display:block;font-size:14px}
+.stage-btn small{font-size:11px;color:var(--muted)}
+.mole-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:560px;margin:0 auto}
+.mole-hole{position:relative;aspect-ratio:1/1;border-radius:18px;border:1px solid var(--line);background:radial-gradient(circle at 50% 120%,rgba(139,92,246,.2),rgba(255,255,255,.03) 70%);overflow:hidden;cursor:pointer;transition:.15s;display:grid;place-items:center}
+.mole-hole:hover{border-color:rgba(139,92,246,.5)}
+.mole{width:76%;height:76%;border-radius:14px;display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:15px;color:#06121c;background:linear-gradient(140deg,#a5f3fc,#67e8f9 60%,#22d3ee);box-shadow:0 14px 26px -10px rgba(34,211,238,.9);animation:pop .18s ease-out;direction:ltr;padding:6px;text-align:center;line-height:1.2}
+.mole.bug{background:linear-gradient(140deg,#fecdd3,#fb7185);font-size:26px;color:#3f0a13;box-shadow:0 14px 26px -10px rgba(251,113,133,.9)}
+.mole-hit{animation:hit .28s ease-out forwards}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes hit{to{transform:scale(.2) rotate(25deg);opacity:0}}
+.floating-score{position:absolute;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:15px;color:#6ee7b7;pointer-events:none;animation:rise .7s ease-out forwards}
+@keyframes rise{from{transform:translateY(6px);opacity:1}to{transform:translateY(-34px);opacity:0}}
+.game-over{text-align:center;padding:26px 18px;border-radius:18px;background:var(--panel);border:1px solid var(--line);margin-top:18px}
+.game-over .big{font-size:44px;margin-bottom:8px}
+.game-over h3{font-size:20px;margin-bottom:6px}
+.game-over p{color:var(--muted);font-size:13px;line-height:1.9}
+.game-over .row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.quiz-box{max-width:680px;margin:0 auto}
+.q-progress{height:6px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;margin-bottom:20px}
+.q-progress i{display:block;height:100%;background:var(--grad);transition:width .3s}
+.q-text{font-size:17px;font-weight:700;line-height:1.9;margin-bottom:18px}
+.q-text .mono{font-size:14px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.25);padding:3px 8px;border-radius:7px;color:#a5f3fc}
+.options{display:flex;flex-direction:column;gap:10px}
+.option{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#dbe3f7;font-size:13.5px;cursor:pointer;text-align:start;transition:.18s;font-family:inherit}
+.option:hover{border-color:rgba(139,92,246,.55);background:rgba(139,92,246,.1)}
+.option .key{width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.08);display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-size:11px;flex-shrink:0}
+.option.correct{border-color:rgba(52,211,153,.7);background:rgba(52,211,153,.16);color:#d1fae5}
+.option.wrong{border-color:rgba(251,113,133,.7);background:rgba(251,113,133,.14);color:#ffe4e6}
+.option:disabled{cursor:default}
+.explain{margin-top:14px;padding:13px 15px;border-radius:12px;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.24);font-size:12.5px;color:#a5f3fc;line-height:1.9}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:760px;margin:0 auto}
+.match-col{display:flex;flex-direction:column;gap:10px}
+.match-card{padding:14px 12px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.05);cursor:pointer;font-family:"JetBrains Mono",monospace;font-size:12.5px;color:#dbeafe;text-align:center;transition:.18s;direction:ltr;min-height:54px;display:grid;place-items:center;word-break:break-word}
+.match-card:hover{border-color:rgba(34,211,238,.5)}
+.match-card.sel{border-color:#a78bfa;background:rgba(139,92,246,.22);box-shadow:0 0 0 3px rgba(139,92,246,.16)}
+.match-card.locked{border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.14);color:#d1fae5;cursor:default;opacity:.85}
+.match-card.bad{animation:shake .35s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.match-head{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:760px;margin:0 auto 10px;font-size:11.5px;color:var(--muted);text-align:center}
+
+/* ---------- profile ---------- */
+.profile-grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:22px;align-items:start}
+.profile-card{padding:26px;border-radius:22px;text-align:center}
+.profile-avatar{width:86px;height:86px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;font-size:38px;background:linear-gradient(140deg,#4c1d95,#0e7490);box-shadow:0 20px 40px -18px rgba(34,211,238,.8)}
+.profile-card h2{font-size:19px}
+.profile-card .mail{color:var(--muted);font-size:12.5px;margin-top:4px;direction:ltr}
+.lvl-ring{display:flex;align-items:center;gap:12px;margin:20px 0 8px;padding:12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.lvl-ring b{font-family:"JetBrains Mono",monospace;font-size:22px;color:#a5b4fc}
+.lvl-ring span{font-size:11.5px;color:var(--muted)}
+.list-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 4px;border-bottom:1px dashed rgba(255,255,255,.09);font-size:13px}
+.list-row:last-child{border-bottom:0}
+.list-row .val{font-family:"JetBrains Mono",monospace;color:#a5b4fc;font-size:12.5px}
+
+/* ---------- modal ---------- */
+.modal-host{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:20px;background:rgba(4,7,16,.72);backdrop-filter:blur(8px);animation:fade .2s ease-out}
+.modal{width:100%;max-width:620px;max-height:90vh;overflow:auto;padding:26px;border-radius:22px;background:#0b1020;border:1px solid var(--line-strong);box-shadow:0 40px 90px -30px #000;animation:pop2 .25s cubic-bezier(.2,.9,.2,1)}
+@keyframes pop2{from{transform:translateY(14px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px}
+.modal-head h3{font-size:18px}
+.modal-head .sub{color:var(--muted);font-size:12px;margin-top:4px}
+.x-btn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#cbd5f5;cursor:pointer;font-size:16px;display:grid;place-items:center;flex-shrink:0}
+.x-btn:hover{background:rgba(255,255,255,.12);color:#fff}
+.result-hero{text-align:center;padding:10px 0 6px}
+.result-hero .big{font-size:52px;line-height:1;margin-bottom:10px}
+.result-hero h3{font-size:22px}
+.result-hero p{color:var(--muted);font-size:13px;margin-top:8px;line-height:1.9}
+.result-stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.result-stats .rs{padding:12px 18px;border-radius:14px;background:var(--panel);border:1px solid var(--line);min-width:96px}
+.result-stats .rs span{display:block;font-size:10.5px;color:var(--muted)}
+.result-stats .rs b{font-family:"JetBrains Mono",monospace;font-size:18px}
+
+/* ---------- toast / footer ---------- */
+.toast-host{position:fixed;inset-inline:0;bottom:26px;z-index:200;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.toast{padding:11px 18px;border-radius:13px;background:rgba(15,23,42,.96);border:1px solid rgba(139,92,246,.5);color:#e9edf7;font-size:12.5px;box-shadow:0 18px 40px -18px #000;animation:toastIn .25s ease-out}
+.toast.ok{border-color:rgba(52,211,153,.6)}
+.toast.err{border-color:rgba(251,113,133,.6)}
+@keyframes toastIn{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.footer{margin-top:auto;border-top:1px solid var(--line);padding:22px 0;color:var(--dim);font-size:11.5px}
+.footer-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.footer .dot-sep{opacity:.5}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .learn-layout{grid-template-columns:1fr}
+  .side-card{position:static}
+  .side-list{max-height:none;flex-direction:row;flex-wrap:wrap}
+  .side-item{flex:1 1 44%}
+  .profile-grid{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .login{grid-template-columns:1fr;gap:34px;padding:34px 20px 54px}
+  .hero-badge{font-size:44px;top:18px;inset-inline-end:18px;opacity:.7}
+  .hero{padding:26px}
+  .hero h1{max-width:100%}
+}
+@media (max-width:720px){
+  .topbar-inner{height:64px;gap:10px}
+  .brand-text small{display:none}
+  .brand-mark{width:38px;height:38px;font-size:12px}
+  .nav{order:3;flex:1 1 100%;margin:0;padding-bottom:8px}
+  .topbar-inner{flex-wrap:wrap;padding-top:8px}
+  .topbar-inner .topbar-side{margin-inline-start:auto}
+  .xp-pill span{display:none}
+  .nav a{padding:7px 11px;font-size:12.5px}
+  .page{padding:22px 0 60px}
+  .lesson{padding:20px}
+  .book-page{padding:30px 24px;min-height:480px}
+  .book-page .page-foot{inset-inline:24px}
+  .match-grid,.match-head{grid-template-columns:1fr 1fr;gap:8px}
+  .match-card{font-size:11.5px;padding:10px 8px}
+  .mole-grid{gap:9px}
+  .mole{font-size:12px}
+  .section-head{margin:28px 0 14px;align-items:flex-start}
+  .stat b{font-size:20px}
+  .hero-stat b{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <canvas id="bg-canvas"></canvas>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="grid-overlay"></div>
+</div>
+
+<header class="topbar hidden" id="topbar">
+  <div class="topbar-inner container">
+    <a class="brand" href="#/home" data-nav-link>
+      <span class="brand-mark">&lt;/&gt;</span>
+      <span class="brand-text"><b>کدکده</b><small>آکادمی جاوااسکریپت</small></span>
+    </a>
+    <nav class="nav" id="main-nav">
+      <a href="#/home" data-nav-link>خانه</a>
+      <a href="#/learn" data-nav-link>آموزش</a>
+      <a href="#/book" data-nav-link>کتاب</a>
+      <a href="#/games" data-nav-link>بازی‌ها</a>
+      <a href="#/profile" data-nav-link>پروفایل</a>
+    </nav>
+    <div class="topbar-side">
+      <div class="xp-pill" id="xp-pill" title="امتیاز تجربه"><span>XP</span><b id="xp-value">0</b></div>
+      <button class="avatar-btn" id="avatar-btn" aria-label="پروفایل"><span id="avatar-emoji">🙂</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+<div class="toast-host" id="toast-host" aria-live="polite"></div>
+<div id="modal-host"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  /* ---------------- helpers ---------------- */
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const fa = (n) => String(n).replace(/[0-9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+  const shuffle = (arr) => arr.map((v) => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map((p) => p[1]);
+  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+  /* ---------------- curriculum ---------------- */
+  const CURRICULUM = [
+    {
+      id: "start", title: "شروع سفر", tag: "مقدمه", icon: "🚀", color: "#8b5cf6",
+      intro: "با جاوااسکریپت آشنا شوید و اولین خط کد را اجرا کنید.",
+      sections: [
+        {
+          title: "جاوااسکریپت چیست؟",
+          body: "جاوااسکریپت زبان برنامه‌نویسی وب است؛ همان چیزی که به صفحه‌ها جان می‌دهد: کلیک دکمه، انیمیشن، اعتبارسنجی فرم و دریافت داده از سرور.\nبا همین زبان می‌توانید بازی، اپلیکیشن موبایل و حتی سرور بسازید. در این آکادمی از صفر شروع می‌کنیم و قدم‌به‌قدم تا ساخت پروژه واقعی پیش می‌رویم.",
+          code: 'console.log("سلام دنیا!");',
+          out: "سلام دنیا!",
+          tip: "خروجی را در کنسول مرورگر (کلید F12) ببینید؛ همیشه بهترین دوست برنامه‌نویس است."
+        },
+        {
+          title: "اولین متغیر و کنسول",
+          body: "برای نگه‌داشتن مقدارها از متغیر استفاده می‌کنیم. با let مقداری می‌سازیم که بعداً می‌تواند تغییر کند.\nهر چیزی که داخل پرانتز console.log بنویسید، در کنسول چاپ می‌شود.",
+          code: 'let name = "آوا";\nlet age = 13;\nconsole.log("خوش آمدی " + name);',
+          out: "خوش آمدی آوا",
+          tip: "متن‌ها همیشه داخل دابل‌کوتیشن یا سینگل‌کوتیشن قرار می‌گیرند."
+        },
+        {
+          title: "کامنت‌ها؛ یادداشت برای آینده",
+          body: "کامنت‌ها برای انسان نوشته می‌شوند و مرورگر آن‌ها را اجرا نمی‌کند. کد خوب، کدِ خواناست و کامنت دقیقاً همین کار را می‌کند.",
+          code: "// محاسبه امتیاز نهایی\nlet score = 10;\n/* این بخش بعداً تکمیل می‌شود */\nconsole.log(score * 2);",
+          out: "20",
+          tip: "کامنت زیاد هم خوب نیست؛ فقط جایی که کد خودش گویا نیست."
+        }
+      ],
+      quiz: [
+        { q: "برای دیدن خروجی کد در مرورگر از چه ابزاری استفاده می‌کنیم؟", options: ["کنسول", "تنظیمات", "تاریخچه", "فایل‌ها"], answer: 0, explain: "کنسول مرورگر (F12) محل نمایش خروجی‌ها و خطاهاست." },
+        { q: "کدام گزینه یک کامنت یک‌خطی در جاوااسکریپت است؟", options: ["// توضیح", "<!-- توضیح -->", "# توضیح", "/* توضیح"], answer: 0, explain: "کامنت یک‌خطی با دو اسلش شروع می‌شود." },
+        { q: "دستور console.log چه کاری می‌کند؟", options: ["مقدار را در کنسول چاپ می‌کند", "صفحه را ذخیره می‌کند", "متغیر می‌سازد", "کد را پاک می‌کند"], answer: 0, explain: "console.log برای دیدن مقدارها و اشکال‌زدایی است." }
+      ]
+    },
+    {
+      id: "variables", title: "متغیرها و انواع داده", tag: "پایه", icon: "📦", color: "#22d3ee",
+      intro: "مقدارها را ذخیره کنید و نوع هر داده را بشناسید.",
+      sections: [
+        {
+          title: "let و const",
+          body: "با let متغیری می‌سازیم که مقدارش می‌تواند تغییر کند و با const مقداری ثابت که دیگر عوض نمی‌شود.\nقاعده ساده: اگر مقدار قرار است تغییر کند let، در غیر این صورت const.",
+          code: 'let score = 0;\nscore = 25;\nconst appName = "کدکده";\nconsole.log(appName, score);',
+          out: "کدکده 25",
+          tip: "به const دوباره مقدار ندهید؛ جاوااسکریپت خطا می‌دهد."
+        },
+        {
+          title: "انواع داده",
+          body: "مهم‌ترین انواع داده: رشته (متن)، عدد، بولین (درست/غلط)، null و undefined.\nبا typeof می‌توانیم نوع یک مقدار را ببینیم.",
+          code: 'const title = "جاوااسکریپت";\nconst level = 3;\nconst isFun = true;\nconsole.log(typeof title, typeof level, typeof isFun);',
+          out: "string number boolean",
+          tip: "عدد داخل کوتیشن، رشته است نه عدد."
+        },
+        {
+          title: "قالب رشته (Template Literal)",
+          body: "با بک‌تیک می‌توانیم مقدار متغیرها را داخل متن بگذاریم؛ خیلی خواناتر از چسباندن با علامت +.",
+          code: 'const user = "نیلوفر";\nconst xp = 120;\nconsole.log(`${user} دارای ${xp} امتیاز است`);',
+          out: "نیلوفر دارای 120 امتیاز است",
+          tip: "بک‌تیک همان کلید زیر Esc در چیدمان انگلیسی است."
+        }
+      ],
+      quiz: [
+        { q: "کدام کلیدواژه برای مقداری است که تغییر نمی‌کند؟", options: ["const", "let", "var", "new"], answer: 0, explain: "const مقدار ثابت می‌سازد." },
+        { q: 'نوع داده "5" (داخل کوتیشن) چیست؟', options: ["string", "number", "boolean", "undefined"], answer: 0, explain: "هر چیزی داخل کوتیشن رشته است." },
+        { q: "برای درج متغیر داخل متن از چه چیزی استفاده می‌کنیم؟", options: ["بک‌تیک و ${}", "پرانتز ()", "کروشه []", "ستاره *"], answer: 0, explain: "Template Literal با بک‌تیک نوشته می‌شود." }
+      ]
+    },
+    {
+      id: "logic", title: "عملگرها و شرط‌ها", tag: "تصمیم", icon: "🧭", color: "#fbbf24",
+      intro: "با محاسبه و شرط، برنامه را صاحب تصمیم کنید.",
+      sections: [
+        {
+          title: "عملگرهای حساب و مقایسه",
+          body: "برای محاسبه از + - * / و % (باقیمانده) استفاده می‌کنیم.\nدر مقایسه همیشه === را انتخاب کنید؛ چون هم مقدار و هم نوع را مقایسه می‌کند.",
+          code: 'console.log(7 % 2);\nconsole.log(5 === "5");\nconsole.log(5 == "5");',
+          out: "1\nfalse\ntrue",
+          tip: "=== سخت‌گیر است و اشتباهات پنهان را کم می‌کند."
+        },
+        {
+          title: "شرط if و else",
+          body: "با if می‌توانیم تصمیم بگیریم کدام کد اجرا شود. شرط داخل پرانتز و کد داخل آکولاد نوشته می‌شود.",
+          code: 'const age = 15;\nif (age >= 18) {\n  console.log("بزرگسال");\n} else {\n  console.log("نوجوان");\n}',
+          out: "نوجوان",
+          tip: "شرط‌ها را همیشه از ساده به پیچیده بنویسید."
+        },
+        {
+          title: "عملگر سه‌گانه و switch",
+          body: "عملگر سه‌گانه یک if کوتاه است: شرط ? مقدار درست : مقدار غلط.\nوقتی چند حالت داریم، switch خواناتر است.",
+          code: 'const day = "جمعه";\nconst mood = day === "جمعه" ? "تعطیل!" : "کاری";\nconsole.log(mood);',
+          out: "تعطیل!",
+          tip: "برای بیش از دو حالت، switch یا if زنجیره‌ای خواناتر از سه‌گانه تودرتو است."
+        }
+      ],
+      quiz: [
+        { q: "حاصل 7 % 2 چیست؟", options: ["1", "3", "2", "0"], answer: 0, explain: "% باقیمانده تقسیم را می‌دهد." },
+        { q: '5 === "5" چه نتیجه‌ای می‌دهد؟', options: ["false", "true", "خطا", "undefined"], answer: 0, explain: "=== نوع را هم مقایسه می‌کند: عدد با رشته برابر نیست." },
+        { q: "عملگر سه‌گانه چه کاری می‌کند؟", options: ["یک if کوتاه", "یک حلقه", "یک تابع", "یک آرایه"], answer: 0, explain: "شرط ? مقدار۱ : مقدار۲" }
+      ]
+    },
+    {
+      id: "loops", title: "حلقه‌ها", tag: "تکرار", icon: "🔁", color: "#34d399",
+      intro: "کارهای تکراری را به حلقه بسپارید.",
+      sections: [
+        {
+          title: "حلقه for",
+          body: "حلقه for کارهای تکراری را انجام می‌دهد: نقطه شروع، شرط ادامه و گام هر دور.",
+          code: 'for (let i = 1; i <= 3; i++) {\n  console.log("مرحله " + i);\n}',
+          out: "مرحله 1\nمرحله 2\nمرحله 3",
+          tip: "شمارش از صفر در آرایه‌ها مرسوم است."
+        },
+        {
+          title: "while و break",
+          body: "while تا زمانی که شرط درست است تکرار می‌کند. با break می‌توانیم از حلقه بیرون بیاییم.",
+          code: "let n = 0;\nwhile (true) {\n  n++;\n  if (n === 3) break;\n}\nconsole.log(n);",
+          out: "3",
+          tip: "مراقب حلقه بی‌پایان باشید؛ شرط پایان را فراموش نکنید."
+        },
+        {
+          title: "for...of روی آرایه",
+          body: "برای پیمایش آرایه‌ها، for...of ساده‌ترین و امن‌ترین گزینه است.",
+          code: 'const fruits = ["سیب", "موز", "انار"];\nfor (const f of fruits) {\n  console.log(f);\n}',
+          out: "سیب\nموز\nانار",
+          tip: "برای پیمایش آبجکت از for...in یا Object.keys استفاده کنید."
+        }
+      ],
+      quiz: [
+        { q: "حلقه for چند بخش اصلی دارد؟", options: ["سه: شروع، شرط، گام", "یک", "دو", "چهار"], answer: 0, explain: "for (شروع; شرط; گام)" },
+        { q: "کدام دستور حلقه را قطع می‌کند؟", options: ["break", "stop", "exit", "return"], answer: 0, explain: "break از حلقه بیرون می‌آید." },
+        { q: "for...of برای چه چیزی مناسب است؟", options: ["پیمایش آرایه", "ساخت آبجکت", "تعریف تابع", "مقایسه عدد"], answer: 0, explain: "for...of عضوهای آرایه را یکی‌یکی می‌دهد." }
+      ]
+    },
+    {
+      id: "functions", title: "توابع", tag: "سازمان‌دهی", icon: "⚙️", color: "#f472b6",
+      intro: "کد را به قطعه‌های کوچک و قابل استفاده تقسیم کنید.",
+      sections: [
+        {
+          title: "تعریف و صدا زدن تابع",
+          body: "تابع یک بسته کار است که با نام صدا زده می‌شود؛ ورودی می‌گیرد و با return خروجی می‌دهد.",
+          code: "function sum(a, b) {\n  return a + b;\n}\nconsole.log(sum(2, 3));",
+          out: "5",
+          tip: "نام تابع باید کاری که انجام می‌دهد را بگوید."
+        },
+        {
+          title: "تابع فلش",
+          body: "توابع فلش کوتاه‌تر هستند و امروز پرکاربردترین شکل نوشتن تابع‌اند.",
+          code: "const square = (n) => n * n;\nconsole.log(square(4));",
+          out: "16",
+          tip: "اگر بدنه تابع یک خط باشد، آکولاد و return لازم نیست."
+        },
+        {
+          title: "تابع به‌عنوان ورودی (Callback)",
+          body: "در جاوااسکریپت تابع خودش یک مقدار است؛ می‌توانیم آن را به تابع دیگری بدهیم.",
+          code: "const nums = [1, 2, 3];\nconst doubled = nums.map((n) => n * 2);\nconsole.log(doubled);",
+          out: "[2, 4, 6]",
+          tip: "map هر عضو آرایه را تبدیل می‌کند و آرایه جدید برمی‌گرداند."
+        }
+      ],
+      quiz: [
+        { q: "تابع با کدام کلیدواژه خروجی می‌دهد؟", options: ["return", "print", "out", "emit"], answer: 0, explain: "return مقدار را برمی‌گرداند." },
+        { q: "شکل کوتاه تابع چیست؟", options: ["تابع فلش", "تابع شرطی", "تابع آرایه", "تابع حلقه"], answer: 0, explain: "() => {} شکل تابع فلش است." },
+        { q: "map چه چیزی برمی‌گرداند؟", options: ["آرایه جدید", "عدد", "متن", "هیچ‌چیز"], answer: 0, explain: "map آرایه‌ای هم‌اندازه با نتیجه تبدیل برمی‌گرداند." }
+      ]
+    },
+    {
+      id: "data", title: "آرایه‌ها و آبجکت‌ها", tag: "داده", icon: "🧱", color: "#60a5fa",
+      intro: "داده‌های واقعی را در آرایه و آبجکت نگه دارید.",
+      sections: [
+        {
+          title: "متدهای آرایه",
+          body: "push اضافه می‌کند، filter انتخاب می‌کند و length تعداد اعضا را می‌دهد.",
+          code: "const scores = [12, 18, 7, 20];\nconst passed = scores.filter((s) => s >= 10);\nconsole.log(passed.length);",
+          out: "3",
+          tip: "filter آرایه‌ای از عضوهایی برمی‌گرداند که شرط را رد کنند."
+        },
+        {
+          title: "آبجکت: داده‌های کلیددار",
+          body: "آبجکت مجموعه‌ای از کلید و مقدار است و برای توصیف یک چیز (مثل یک دانش‌آموز) عالی است.",
+          code: 'const student = { name: "سارا", age: 14 };\nconsole.log(`${student.name} ${student.age} ساله است`);',
+          out: "سارا 14 ساله است",
+          tip: "کلیدهای آبجکت همیشه رشته‌اند."
+        },
+        {
+          title: "ترکیب آرایه و آبجکت",
+          body: "داده‌های واقعی معمولاً آرایه‌ای از آبجکت‌ها هستند؛ مثل لیست محصولات یا بازیکنان.",
+          code: 'const players = [\n  { name: "آرش", score: 40 },\n  { name: "مریم", score: 75 }\n];\nconst best = players.find((p) => p.score > 50);\nconsole.log(best.name);',
+          out: "مریم",
+          tip: "find اولین عضو مطابق شرط را برمی‌گرداند."
+        }
+      ],
+      quiz: [
+        { q: "کدام متد اعضای آرایه را فیلتر می‌کند؟", options: ["filter", "push", "pop", "join"], answer: 0, explain: "filter بر اساس شرط انتخاب می‌کند." },
+        { q: "برای خواندن مقدار کلید name در آبجکت student چه می‌نویسیم؟", options: ["student.name", "student->name", "name.student", "student(name)"], answer: 0, explain: "دسترسی با نقطه انجام می‌شود." },
+        { q: "find چه چیزی برمی‌گرداند؟", options: ["اولین عضو مطابق شرط", "همه اعضا", "تعداد اعضا", "آرایه خالی"], answer: 0, explain: "find اولین تطابق را می‌دهد." }
+      ]
+    },
+    {
+      id: "dom", title: "DOM و رویدادها", tag: "تعامل", icon: "🖱️", color: "#22d3ee",
+      intro: "صفحه را از جاوااسکریپت زنده و تعاملی کنید.",
+      sections: [
+        {
+          title: "انتخاب عنصر",
+          body: "با document.querySelector می‌توانیم یک عنصر HTML را در جاوااسکریپت بگیریم.",
+          code: 'const title = document.querySelector("h1");\nconsole.log(title.textContent);',
+          out: "محتوای تیتر صفحه",
+          tip: "برای آزمایش، همین کد را در کنسول مرورگر اجرا کنید."
+        },
+        {
+          title: "تغییر محتوا و کلاس",
+          body: "textContent متن را عوض می‌کند و classList کلاس‌ها را مدیریت می‌کند.",
+          code: 'const box = document.querySelector(".box");\nbox.textContent = "سلام!";\nbox.classList.add("active");',
+          out: "— (تغییر در صفحه دیده می‌شود)",
+          tip: "با classList.toggle می‌توانید یک کلاس را روشن/خاموش کنید."
+        },
+        {
+          title: "رویداد کلیک",
+          body: "با addEventListener به اتفاق‌های کاربر واکنش می‌دهیم.",
+          code: 'const btn = document.querySelector("#save");\nbtn.addEventListener("click", () => {\n  console.log("ذخیره شد");\n});',
+          out: "ذخیره شد (پس از کلیک)",
+          tip: "رویدادها قلب تعامل در وب هستند."
+        }
+      ],
+      quiz: [
+        { q: "برای انتخاب یک عنصر از چه چیزی استفاده می‌کنیم؟", options: ["querySelector", "console.log", "Math.max", "JSON.parse"], answer: 0, explain: "querySelector اولین عنصر مطابق انتخابگر را می‌دهد." },
+        { q: "متن عنصر را با چه ویژگی عوض می‌کنیم؟", options: ["textContent", "text", "value", "classList"], answer: 0, explain: "textContent محتوای متنی را تغییر می‌دهد." },
+        { q: "کدام متد رویداد اضافه می‌کند؟", options: ["addEventListener", "onClick()", "event()", "listen()"], answer: 0, explain: "addEventListener رویداد را وصل می‌کند." }
+      ]
+    },
+    {
+      id: "async", title: "دنیای ناهمگام", tag: "پیشرفته", icon: "⏳", color: "#a78bfa",
+      intro: "کارهای زمان‌بر را بدون قفل‌شدن برنامه مدیریت کنید.",
+      sections: [
+        {
+          title: "setTimeout",
+          body: "بعضی کارها زمان می‌برند. setTimeout کدی را بعد از مدتی اجرا می‌کند (میلی‌ثانیه).",
+          code: 'setTimeout(() => {\n  console.log("۲ ثانیه گذشت");\n}, 2000);',
+          out: "۲ ثانیه گذشت",
+          tip: "۱۰۰۰ میلی‌ثانیه برابر یک ثانیه است."
+        },
+        {
+          title: "Promise",
+          body: "Promise نتیجه کاری است که حالا آماده نیست؛ با then نتیجه و با catch خطا را می‌گیریم.",
+          code: 'const wait = () => Promise.resolve("آماده شد");\nwait().then((msg) => console.log(msg));',
+          out: "آماده شد",
+          tip: "همیشه catch را فراموش نکنید."
+        },
+        {
+          title: "async و await",
+          body: "با async/await همان کد ناهمگام را مثل کد معمولی و خوانا می‌نویسیم.",
+          code: 'async function loadUser() {\n  const res = await fetch("/api/user");\n  const data = await res.json();\n  console.log(data.name);\n}',
+          out: "نام کاربر",
+          tip: "await فقط داخل تابع async کار می‌کند."
+        }
+      ],
+      quiz: [
+        { q: "setTimeout چه کاری می‌کند؟", options: ["کد را بعد از مدتی اجرا می‌کند", "کد را تکرار می‌کند", "کد را متوقف می‌کند", "کد را ذخیره می‌کند"], answer: 0, explain: "setTimeout یک بار و با تأخیر اجرا می‌شود." },
+        { q: "برای گرفتن خطای Promise از چه چیزی استفاده می‌کنیم؟", options: ["catch", "stop", "error", "break"], answer: 0, explain: "promise.catch(…) خطا را می‌گیرد." },
+        { q: "await در کجا مجاز است؟", options: ["داخل تابع async", "هر جا", "فقط در حلقه", "فقط در کلاس"], answer: 0, explain: "await فقط در تابع async معنا دارد." }
+      ]
+    },
+    {
+      id: "project", title: "پروژه پایانی", tag: "تمرین", icon: "🏆", color: "#fbbf24",
+      intro: "همه‌ی آموخته‌ها را در یک پروژه کنار هم بگذارید.",
+      sections: [
+        {
+          title: "پروژه: بازی حدس عدد",
+          body: "حالا همه‌چیز را کنار هم می‌گذاریم: متغیر، شرط، حلقه و تابع.",
+          code: 'function guess(secret, tries) {\n  for (let i = 0; i < tries.length; i++) {\n    if (tries[i] === secret) return `بردی! تلاش ${i + 1}`;\n  }\n  return "باختی!";\n}\nconsole.log(guess(7, [3, 5, 7]));',
+          out: "بردی! تلاش 3",
+          tip: "اول با کاغذ الگوریتم را بنویسید، بعد کد بزنید."
+        },
+        {
+          title: "گام بعدی",
+          body: "با همین ابزارها می‌توانید ماشین‌حساب، لیست کارها و بازی بسازید. در بخش بازی‌ها مهارت‌هایتان را محک بزنید.",
+          code: 'const skills = ["متغیر", "شرط", "حلقه", "تابع"];\nconsole.log(skills.join(" → "));',
+          out: "متغیر → شرط → حلقه → تابع",
+          tip: "هر روز ۱۵ دقیقه تمرین، از هر کلاس سه‌ساعته مؤثرتر است."
+        }
+      ],
+      quiz: [
+        { q: "برای ساخت بازی حداقل به چه چیزی نیاز داریم؟", options: ["متغیر، شرط و حلقه", "فقط متن", "فقط عکس", "هیچ‌کدام"], answer: 0, explain: "این سه، ستون هر بازی ساده‌اند." },
+        { q: "join روی آرایه چه کاری می‌کند؟", options: ["اعضا را به یک متن وصل می‌کند", "آرایه را پاک می‌کند", "عضو اضافه می‌کند", "مرتب می‌کند"], answer: 0, explain: "join با جداکننده، رشته می‌سازد." }
+      ]
+    }
+  ];
+
+  const MATCH_PAIRS = [
+    { code: "2 + 3", out: "5" },
+    { code: '"5" === 5', out: "false" },
+    { code: "typeof []", out: '"object"' },
+    { code: "[1,2,3].length", out: "3" },
+    { code: 'Boolean(0)', out: "false" },
+    { code: "7 % 3", out: "1" },
+    { code: "Math.max(2, 9)", out: "9" },
+    { code: '[1,2].map(n => n*2)', out: "[2, 4]" }
+  ];
+
+  const MOLE_STAGES = [
+    { id: 1, name: "تازه‌کار", time: 40, spawn: 900, bug: 0.1, lives: 3, mult: 1 },
+    { id: 2, name: "کدنویس", time: 35, spawn: 700, bug: 0.18, lives: 3, mult: 1.5 },
+    { id: 3, name: "استاد", time: 30, spawn: 520, bug: 0.26, lives: 2, mult: 2 }
+  ];
+
+  const MOLE_LABELS = ["let", "const", "=>", "{}", "[]", "===", "async", "return", "if", "for", "null", "true", "map", "await"];
+
+  /* ---------------- state ---------------- */
+  const STORE_KEY = "codekade_v1";
+  const blankState = () => ({ profile: null, xp: 0, progress: {}, best: { mole: { 1: 0, 2: 0, 3: 0 }, quiz: 0, match: 0 }, book: {} });
+  let state = blankState();
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) state = Object.assign(blankState(), JSON.parse(raw));
+  } catch (e) { /* ignore corrupt storage */ }
+
+  function saveState() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* storage may be full */ }
+  }
+
+  const level = () => 1 + Math.floor(state.xp / 120);
+  const levelPct = () => Math.round(((state.xp % 120) / 120) * 100);
+  const chapterById = (id) => CURRICULUM.find((c) => c.id === id) || null;
+  const doneCount = () => CURRICULUM.filter((c) => state.progress[c.id] && state.progress[c.id].done).length;
+  const totalSections = () => CURRICULUM.reduce((n, c) => n + c.sections.length, 0);
+  const learnedSections = () => CURRICULUM.reduce((n, c) => n + c.sections.filter((s, i) => (state.progress[c.id] || {}).sections && state.progress[c.id].sections.includes(i)).length, 0);
+
+  function toast(message, kind) {
+    const host = $("#toast-host");
+    const el = document.createElement("div");
+    el.className = "toast" + (kind ? " " + kind : "");
+    el.textContent = message;
+    host.appendChild(el);
+    setTimeout(() => { el.style.opacity = "0"; el.style.transform = "translateY(8px)"; el.style.transition = ".3s"; }, 2100);
+    setTimeout(() => el.remove(), 2500);
+  }
+
+  function addXp(amount, label) {
+    if (!amount) return;
+    state.xp += amount;
+    saveState();
+    syncChrome();
+    toast((label ? label + " — " : "") + "‎+" + fa(amount) + " XP", "ok");
+  }
+
+  function syncChrome() {
+    const xpEl = $("#xp-value");
+    if (xpEl) xpEl.textContent = fa(state.xp);
+    const av = $("#avatar-emoji");
+    if (av) av.textContent = state.profile ? state.profile.avatar : "🙂";
+  }
+
+  /* ---------------- modal ---------------- */
+  function openModal(html) {
+    $("#modal-host").innerHTML = '<div class="modal-host" id="modal-overlay"><div class="modal">' + html + "</div></div>";
+    const overlay = $("#modal-overlay");
+    overlay.addEventListener("click", (e) => { if (e.target === overlay) closeModal(); });
+    document.addEventListener("keydown", escClose);
+  }
+  function closeModal() {
+    $("#modal-host").innerHTML = "";
+    document.removeEventListener("keydown", escClose);
+  }
+  function escClose(e) { if (e.key === "Escape") closeModal(); }
+
+  /* ---------------- router ---------------- */
+  const app = () => $("#app");
+
+  function currentRoute() {
+    const raw = (location.hash || "#/home").replace(/^#\/?/, "");
+    const parts = raw.split("/").filter(Boolean);
+    return { name: parts[0] || "home", param: parts[1] || "" };
+  }
+
+  function go(path) {
+    if (("#/" + path.replace(/^#?\/?/, "")) === location.hash) render();
+    else location.hash = "#/" + path.replace(/^#?\/?/, "");
+  }
+
+  const VIEWS = {};
+
+  function render() {
+    const route = currentRoute();
+    if (!state.profile && route.name !== "login") {
+      location.replace("#/login");
+      return;
+    }
+    if (state.profile && route.name === "login") {
+      location.replace("#/home");
+      return;
+    }
+    const topbar = $("#topbar");
+    const isLogin = route.name === "login";
+    topbar.classList.toggle("hidden", isLogin);
+    $$("#main-nav a").forEach((a) => {
+      const target = a.getAttribute("href").replace("#/", "");
+      const base = target.split("/")[0];
+      a.classList.toggle("active", base === route.name || (base === "learn" && route.name === "learn"));
+    });
+    syncChrome();
+
+    const subView = route.name === "games" && route.param ? VIEWS[route.param] : null;
+    const view = subView || VIEWS[route.name] || VIEWS.home;
+    app().innerHTML = view(route.param) + (isLogin ? "" : footer());
+    app().scrollTop = 0;
+    window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+    if (view.after) view.after(route.param);
+    document.title = (view.title ? view.title + " | " : "") + "کدکده | صفر تا صد جاوااسکریپت";
+  }
+
+  function layout(inner, wide) {
+    return '<div class="page"><div class="container">' + inner + "</div></div>";
+  }
+
+  function footer() {
+    return '<footer class="footer"><div class="container footer-inner"><span>کدکده — آکادمی تعاملی جاوااسکریپت</span><span><span class="dot-sep">•</span> ساخته‌شده برای یادگیری واقعی <span class="dot-sep">•</span> ' + fa(new Date().getFullYear()) + "</span></div></footer>";
+  }
+
+  function chapterCard(ch, index) {
+    const p = state.progress[ch.id] || {};
+    const pct = p.done ? 100 : p.quiz ? Math.max(12, Math.round((p.quiz / 100) * 90)) : 0;
+    return (
+      '<a class="chapter-card" href="#/learn/' + ch.id + '" style="--accent:' + ch.color + '">' +
+      '<span class="glow"></span>' +
+      '<div class="head"><span class="icon-tile">' + ch.icon + '</span><div><h3>' + esc(ch.title) + "</h3>" +
+      '<div class="meta">' + esc(ch.tag) + " — " + fa(ch.sections.length) + " درس — " + fa(ch.quiz.length) + " سؤال</div></div></div>" +
+      "<p>" + esc(ch.intro) + "</p>" +
+      '<div class="progress"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="foot"><span class="num">فصل ' + fa(index + 1) + "</span>" +
+      (p.done ? '<span class="done">✔ تکمیل شد</span>' : '<span class="num">ادامه ←</span>') +
+      "</div></a>"
+    );
+  }
+
+  /* ---------------- shared bits ---------------- */
+  function codeBlock(code, out) {
+    return (
+      '<div class="code-block"><div class="code-head"><span class="dots"><i></i><i></i><i></i></span>' +
+      '<span class="file">script.js</span>' +
+      '<button class="copy-btn" data-copy="' + esc(code) + '" type="button">کپی</button></div>' +
+      "<pre><code>" + esc(code) + "</code></pre>" +
+      (out ? '<div class="code-out"><b>خروجی</b><span>' + esc(out) + "</span></div>" : "") +
+      "</div>"
+    );
+  }
+
+  function gameCard(o) {
+    return (
+      '<div class="game-card" style="--accent:' + o.accent + '">' +
+      '<span class="emoji">' + o.emoji + "</span>" +
+      "<h3>" + esc(o.title) + "</h3><p>" + esc(o.desc) + "</p>" +
+      '<div class="best">🏅 بهترین رکورد: ' + (o.best ? fa(o.best) : "—") + "</div>" +
+      '<div class="actions"><a class="btn btn-primary btn-sm" href="' + o.href + '">شروع بازی</a><span class="tag">تعاملی</span></div>' +
+      "</div>"
+    );
+  }
+
+  /* ---------------- quiz engine ---------------- */
+  function runQuiz(questions, config) {
+    const cfg = Object.assign({ title: "آزمون", sub: "", xpPer: 10, passPct: 60, onFinish: null }, config || {});
+    let i = 0;
+    let correct = 0;
+
+    function finish() {
+      const pct = Math.round((correct / questions.length) * 100);
+      const gained = correct * cfg.xpPer;
+      const perfect = correct === questions.length;
+      const emoji = pct >= 80 ? "🏆" : pct >= cfg.passPct ? "🎉" : "💪";
+      const title = pct >= 80 ? "فوق‌العاده بود!" : pct >= cfg.passPct ? "قبول شدی!" : "باز هم تلاش کن";
+      openModal(
+        '<div class="result-hero"><div class="big">' + emoji + "</div><h3>" + title + "</h3>" +
+        "<p>" + fa(correct) + " پاسخ درست از " + fa(questions.length) + " سؤال</p></div>" +
+        '<div class="result-stats"><div class="rs"><span>درصد</span><b>' + fa(pct) + "٪</b></div>" +
+        '<div class="rs"><span>امتیاز</span><b>' + fa(gained) + "</b></div>" +
+        '<div class="rs"><span>سطح</span><b>' + fa(level()) + "</b></div></div>" +
+        '<div class="row" style="display:flex;justify-content:center;gap:10px;margin-top:20px;flex-wrap:wrap">' +
+        '<button class="btn btn-primary" data-again type="button">تلاش دوباره</button>' +
+        '<button class="btn btn-ghost" data-close type="button">بستن</button></div>'
+      );
+      if (gained) addXp(gained, "نتیجه آزمون");
+      if (perfect) addXp(15, "همه درست!");
+      if (cfg.onFinish) cfg.onFinish({ correct, total: questions.length, pct });
+      bindQuizModal(true);
+    }
+
+    function paint() {
+      if (i >= questions.length) return finish();
+      const q = questions[i];
+      openModal(
+        '<div class="modal-head"><div><h3>' + esc(cfg.title) + '</h3><div class="sub">' + esc(cfg.sub) + "</div></div>" +
+        '<button class="x-btn" data-close type="button" aria-label="بستن">×</button></div>' +
+        '<div class="q-progress"><i style="width:' + Math.round((i / questions.length) * 100) + '%"></i></div>' +
+        '<div class="q-text">' + esc(q.q) + "</div>" +
+        '<div class="options" id="q-options">' +
+        q.options.map((o, k) => '<button class="option" data-opt="' + k + '" type="button"><span class="key">' + fa(k + 1) + "</span><span>" + esc(o) + "</span></button>").join("") +
+        "</div>" +
+        '<div id="q-explain"></div>' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px">' +
+        '<span class="chip">سؤال ' + fa(i + 1) + " از " + fa(questions.length) + "</span>" +
+        '<button class="btn btn-primary btn-sm" id="q-next" type="button" disabled>' + (i === questions.length - 1 ? "دیدن نتیجه" : "سؤال بعدی ←") + "</button></div>"
+      );
+      bindQuizModal(false);
+    }
+
+    function answer(k) {
+      const q = questions[i];
+      $$(".option", $(".modal")).forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === q.answer) b.classList.add("correct");
+        if (idx === k && k !== q.answer) b.classList.add("wrong");
+      });
+      if (k === q.answer) correct++;
+      $("#q-explain").innerHTML =
+        '<div class="explain">' + (k === q.answer ? "✅ درست! " : "❌ پاسخ درست: " + esc(q.options[q.answer]) + " — ") + esc(q.explain || "") + "</div>";
+      const nextBtn = $("#q-next");
+      if (nextBtn) nextBtn.disabled = false;
+    }
+
+    function bindQuizModal(isResult) {
+      const modal = $(".modal");
+      if (!modal) return;
+      modal.addEventListener("click", (e) => {
+        if (e.target.closest("[data-close]")) { closeModal(); return; }
+        if (e.target.closest("[data-again]")) { i = 0; correct = 0; paint(); return; }
+        const nextBtn = e.target.closest("#q-next");
+        if (nextBtn && !nextBtn.disabled) { i++; paint(); return; }
+        if (!isResult) {
+          const opt = e.target.closest(".option");
+          if (opt && !opt.disabled) answer(+opt.dataset.opt);
+        }
+      });
+    }
+
+    paint();
+  }
+
+  function startChapterQuiz(chId) {
+    const ch = chapterById(chId);
+    if (!ch) return;
+    runQuiz(ch.quiz, {
+      title: "آزمون " + ch.title,
+      sub: "برای تکمیل فصل، حداقل ۶۷٪ لازم است",
+      xpPer: 12,
+      onFinish: (r) => {
+        const p = state.progress[ch.id] || (state.progress[ch.id] = {});
+        p.quiz = Math.max(p.quiz || 0, r.pct);
+        if (r.pct >= 67 && !p.done) {
+          p.done = true;
+          addXp(25, "فصل «" + ch.title + "» تکمیل شد");
+        }
+        saveState();
+        render();
+      }
+    });
+  }
+
+  /* ---------------- login ---------------- */
+  const AVATARS = ["🙂", "🦊", "🐼", "🚀", "🎓"];
+
+  VIEWS.login = function () {
+    return (
+      '<div class="login">' +
+      '<div class="login-hero">' +
+      '<span class="kicker">⚡ آکادمی آنلاین کدنویسی</span>' +
+      '<h1>صفر تا صد <span class="grad-text">جاوااسکریپت</span> را بازی‌وار یاد بگیر.</h1>' +
+      '<p class="lead">درس‌های مصور و کتابی، آزمون‌های کوتاه و بازی‌های هیجانی؛ همه در یک صفحه. وارد شو تا پیشرفتت ذخیره شود.</p>' +
+      '<div class="feature-row"><span class="chip">📚 <b>' + fa(CURRICULUM.length) + " فصل</b> کتابی</span>" +
+      '<span class="chip">🎮 <b>۳ بازی</b> تعاملی</span><span class="chip">🧠 آزمون فصل</span><span class="chip">🏅 XP و سطح</span></div>' +
+      '<div class="hero3d-wrap"><canvas id="hero3d"></canvas><span class="hero3d-label">three.js</span></div>' +
+      "</div>" +
+      '<form class="login-card glass" id="login-form" autocomplete="off">' +
+      "<h2>ورود به آکادمی</h2>" +
+      '<p class="sub">یک نام انتخاب کن؛ پیشرفتت روی همین دستگاه ذخیره می‌شود.</p>' +
+      '<div class="avatars" id="avatar-row">' +
+      AVATARS.map((a, i) => '<button type="button" class="avatar-pick' + (i === 0 ? " on" : "") + '" data-avatar="' + a + '">' + a + "</button>").join("") +
+      "</div>" +
+      '<div class="field"><label for="login-name">نام شما</label><input id="login-name" name="name" placeholder="مثلاً آوا" maxlength="24"></div>' +
+      '<div class="field"><label for="login-email">ایمیل (اختیاری)</label><input id="login-email" name="email" type="email" placeholder="you@example.com" dir="ltr"></div>' +
+      '<button class="btn btn-primary btn-block" type="submit">شروع یادگیری ←</button>' +
+      '<div class="login-foot"><span>ورود بدون ثبت‌نام؟</span><button type="button" class="link-btn" id="guest-btn">ورود به عنوان مهمان</button></div>' +
+      "</form></div>"
+    );
+  };
+
+  VIEWS.login.after = function () {
+    let avatar = AVATARS[0];
+    $$("#avatar-row .avatar-pick").forEach((b) =>
+      b.addEventListener("click", () => {
+        avatar = b.dataset.avatar;
+        $$("#avatar-row .avatar-pick").forEach((x) => x.classList.toggle("on", x === b));
+      })
+    );
+    $("#login-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = $("#login-name").value.trim();
+      if (name.length < 2) {
+        toast("نامت را بنویس (حداقل ۲ حرف)", "err");
+        $("#login-name").focus();
+        return;
+      }
+      state.profile = { name: name, email: $("#login-email").value.trim(), avatar: avatar, joined: Date.now() };
+      saveState();
+      syncChrome();
+      go("home");
+      toast("خوش آمدی " + name + "!", "ok");
+    });
+    $("#guest-btn").addEventListener("click", () => {
+      state.profile = { name: "مهمان", email: "", avatar: "🎓", joined: Date.now() };
+      saveState();
+      syncChrome();
+      go("home");
+      toast("به عنوان مهمان وارد شدی", "ok");
+    });
+    initHero3D();
+  };
+
+  /* ---------------- home ---------------- */
+  VIEWS.home = function () {
+    const done = doneCount();
+    const pct = Math.round((done / CURRICULUM.length) * 100);
+    const next = CURRICULUM.find((c) => !(state.progress[c.id] || {}).done) || CURRICULUM[0];
+    const bestGame = Math.max.apply(null, [state.best.quiz || 0, state.best.match || 0, state.best.mole[1] || 0, state.best.mole[2] || 0, state.best.mole[3] || 0]);
+    return layout(
+      '<section class="hero">' +
+      '<span class="hero-badge">⚡</span>' +
+      '<div class="hero-top"><span class="tag">خوش برگشتی</span><span class="tag">سطح ' + fa(level()) + "</span></div>" +
+      '<h1>سلام ' + esc(state.profile.name) + '! آماده‌ای <span class="grad-text">کد بزنی</span>؟</h1>' +
+      "<p>مسیر کامل جاوااسکریپت از اولین console.log تا ساخت پروژه؛ هر فصل یک درس کتابی، یک آزمون کوتاه و کلی تمرین تعاملی دارد.</p>" +
+      '<div class="hero-actions"><a class="btn btn-primary" href="#/learn/' + next.id + '">ادامه یادگیری: ' + esc(next.title) + " ←</a>" +
+      '<a class="btn btn-ghost" href="#/games">🎮 بازی کن</a></div>' +
+      '<div class="hero-stats"><div class="hero-stat"><b>' + fa(done) + "/" + fa(CURRICULUM.length) + "</b><span>فصل تکمیل‌شده</span></div>" +
+      "<div class=\"hero-stat\"><b>" + fa(learnedSections()) + "/" + fa(totalSections()) + "</b><span>درس خوانده‌شده</span></div>" +
+      "<div class=\"hero-stat\"><b>" + fa(state.xp) + "</b><span>امتیاز تجربه</span></div></div>" +
+      "</section>" +
+      '<div class="stats">' +
+      '<div class="stat"><div class="top"><span>پیشرفت مسیر</span><span>' + fa(pct) + '٪</span></div><b>' + fa(done) + "/" + fa(CURRICULUM.length) + '</b><div class="bar"><i style="width:' + pct + '%"></i></div></div>' +
+      '<div class="stat"><div class="top"><span>درس‌های خوانده‌شده</span><span>📖</span></div><b>' + fa(learnedSections()) + "/" + fa(totalSections()) + '</b><div class="bar"><i style="width:' + Math.round((learnedSections() / totalSections()) * 100) + '%"></i></div></div>' +
+      '<div class="stat"><div class="top"><span>سطح فعلی</span><span>🏅</span></div><b>' + fa(level()) + '</b><div class="bar"><i style="width:' + levelPct() + '%"></i></div></div>' +
+      '<div class="stat"><div class="top"><span>بهترین رکورد بازی</span><span>🎮</span></div><b>' + (bestGame ? fa(bestGame) : "—") + '</b><div class="bar"><i style="width:' + Math.min(100, bestGame / 5) + '%"></i></div></div>' +
+      "</div>" +
+      '<div class="section-head"><div><h2>فصل‌های آموزش</h2><p>مسیر کامل صفر تا صد، قدم‌به‌قدم</p></div><a class="link" href="#/learn">همه فصل‌ها</a></div>' +
+      '<div class="chapters">' + CURRICULUM.map(chapterCard).join("") + "</div>" +
+      '<div class="section-head"><div><h2>بازی‌های هیجانی</h2><p>یادگیری را با بازی محک بزن</p></div><a class="link" href="#/games">همه بازی‌ها</a></div>' +
+      '<div class="games">' +
+      gameCard({ href: "#/games/mole", emoji: "🐹", title: "ضربه به خال", desc: "کلیدواژه‌های جاوااسکریپت را سریع بزن و از خال‌های تقلبی (باگ) دوری کن. سه مرحله با سرعت‌های مختلف.", best: Math.max(state.best.mole[1] || 0, state.best.mole[2] || 0, state.best.mole[3] || 0), accent: "#22d3ee" }) +
+      gameCard({ href: "#/games/quiz", emoji: "🧠", title: "مسابقه کد", desc: "ده سؤال تصادفی از همه فصل‌ها؛ در زمان محدود جواب بده و رکورد بزن.", best: state.best.quiz, accent: "#8b5cf6" }) +
+      gameCard({ href: "#/games/match", emoji: "🧩", title: "تطبیق خروجی", desc: "هر قطعه کد را به خروجی درستش وصل کن. حافظه و دقت با هم!", best: state.best.match, accent: "#34d399" }) +
+      "</div>"
+    );
+  };
+
+  /* ---------------- learn ---------------- */
+  function learnSidebar(activeId) {
+    return (
+      '<aside class="side-card glass"><div class="side-title">فصل‌ها</div><div class="side-list">' +
+      CURRICULUM.map((c, i) => {
+        const p = state.progress[c.id] || {};
+        return (
+          '<a class="side-item' + (c.id === activeId ? " active" : "") + (p.done ? " done" : "") + '" href="#/learn/' + c.id + '">' +
+          '<span class="n">' + (p.done ? "✔" : fa(i + 1)) + "</span><span>" + esc(c.title) + "</span></a>"
+        );
+      }).join("") +
+      "</div></aside>"
+    );
+  }
+
+  VIEWS.learn = function (param) {
+    const ch = param ? chapterById(param) : null;
+    if (!ch) {
+      return layout(
+        '<div class="section-head" style="margin-top:6px"><div><h2>مسیر یادگیری</h2><p>' + fa(CURRICULUM.length) + " فصل — " + fa(totalSections()) + " درس — " + fa(CURRICULUM.reduce((n, c) => n + c.quiz.length, 0)) + " سؤال آزمون</p></div>" +
+        '<a class="link" href="#/book">مطالعه به شکل کتاب →</a></div>' +
+        '<div class="chapters">' + CURRICULUM.map(chapterCard).join("") + "</div>"
+      );
+    }
+    const idx = CURRICULUM.findIndex((c) => c.id === ch.id);
+    const prev = CURRICULUM[idx - 1];
+    const next = CURRICULUM[idx + 1];
+    const p = state.progress[ch.id] || {};
+    const readList = p.sections || [];
+    return layout(
+      '<div class="learn-layout">' +
+      learnSidebar(ch.id) +
+      '<section class="lesson glass" style="--accent:' + ch.color + '">' +
+      '<div class="lesson-head"><div><span class="tag">' + esc(ch.tag) + "</span>" +
+      '<h1 style="margin-top:8px">' + ch.icon + " " + esc(ch.title) + "</h1>" +
+      '<div class="sub">فصل ' + fa(idx + 1) + " از " + fa(CURRICULUM.length) + " — " + fa(ch.sections.length) + " درس — " + fa(ch.quiz.length) + " سؤال</div></div>" +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+      '<button class="btn btn-ghost btn-sm" data-finish="' + ch.id + '" type="button">' + (p.done ? "✔ تکمیل شد" : "اتمام فصل") + "</button>" +
+      '<button class="btn btn-primary btn-sm" data-quiz="' + ch.id + '" type="button">🧠 آزمون فصل</button></div></div>' +
+      ch.sections.map((s, i) => {
+        const read = readList.indexOf(i) !== -1;
+        const v = sectionView(ch, i);
+        return (
+          '<article class="lesson-section"><h3><span class="dot"></span><span>' + esc(v.title) + "</span>" +
+          '<button class="btn btn-ghost btn-sm" data-mark="' + ch.id + ":" + i + '" type="button" style="margin-inline-start:auto;font-size:11px;padding:5px 10px;' + (read ? "border-color:rgba(52,211,153,.55);color:#6ee7b7" : "") + '">' + (read ? "✔ خوانده شد" : "علامت‌گذاری") + "</button></h3>" +
+          v.body.split("\n").filter(Boolean).map((par) => "<p>" + esc(par) + "</p>").join("") +
+          codeBlock(s.code, s.out) +
+          (v.tip ? '<div class="tip"><b>نکته:</b><span>' + esc(v.tip) + "</span></div>" : "") +
+          "</article>"
+        );
+      }).join("") +
+      '<div class="lesson-nav"><div class="lesson-actions">' +
+      (prev ? '<a class="btn btn-ghost btn-sm" href="#/learn/' + prev.id + '">→ ' + esc(prev.title) + "</a>" : "") +
+      (next ? '<a class="btn btn-primary btn-sm" href="#/learn/' + next.id + '">' + esc(next.title) + " ←</a>" : '<a class="btn btn-primary btn-sm" href="#/games">رفتن به بازی‌ها ←</a>') +
+      "</div><a class=\"link\" href=\"#/book\" style=\"font-size:12.5px\">مطالعه در قالب کتاب</a></div>" +
+      "</section></div>"
+    );
+  };
+
+  /* ---------------- book ---------------- */
+  let bookEditing = false;
+
+  function bookPages() {
+    const pages = [{ type: "cover" }];
+    CURRICULUM.forEach((ch) => ch.sections.forEach((s, i) => pages.push({ type: "section", ch: ch, i: i })));
+    pages.push({ type: "end" });
+    return pages;
+  }
+
+  function sectionView(ch, i) {
+    const base = ch.sections[i];
+    const ov = state.book[ch.id + ":" + i] || {};
+    return { title: ov.title || base.title, body: ov.body || base.body, tip: ov.tip || base.tip };
+  }
+
+  function bookPageHTML(page, index, total) {
+    if (page.type === "cover") {
+      return (
+        '<div class="book-page flip" id="book-page"><div class="page-tag"><span>کتاب آموزشی</span><span>ویرایش ' + fa(1) + "</span></div>" +
+        '<div style="padding:26px 0 0;text-align:center"><div style="font-size:46px;margin-bottom:14px">📘</div>' +
+        '<h2 style="font-size:clamp(26px,4vw,36px)">صفر تا صد جاوااسکریپت</h2>' +
+        '<p style="text-align:center;color:#6b5a38;font-size:13px;margin-top:6px">کتاب تعاملی آکادمی کدکده</p>' +
+        '<div style="margin-top:26px;color:#3f4250;font-size:14px;line-height:2.1;text-align:right">' +
+        "<p>" + fa(CURRICULUM.length) + " فصل، " + fa(totalSections()) + " درس و تمرین‌های تعاملی؛ از اولین متغیر تا ساخت پروژه.</p>" +
+        "<p>این کتاب قابل ویرایش است: هر متن را می‌توانی با متن خودت عوض کنی و نسخه‌ات ذخیره می‌شود.</p></div>" +
+        '<div style="margin-top:24px;text-align:center"><a class="btn btn-primary btn-sm" href="#/book/1" style="color:#fff">شروع مطالعه ←</a></div></div>' +
+        '<div class="page-foot"><span>کدکده</span><span>' + fa(index + 1) + " / " + fa(total) + "</span></div></div>"
+      );
+    }
+    if (page.type === "end") {
+      return (
+        '<div class="book-page flip" id="book-page"><div class="page-tag"><span>پایان</span><span>' + fa(index + 1) + " / " + fa(total) + "</span></div>" +
+        '<div style="text-align:center;padding-top:40px"><div style="font-size:46px">🎉</div>' +
+        "<h2>کتاب تمام شد</h2><p style=\"text-align:center;color:#6b5a38\">حالا نوبت بازی و تمرین است.</p></div>" +
+        '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px">' +
+        '<a class="btn btn-primary btn-sm" href="#/games">🎮 بازی‌ها</a>' +
+        '<a class="btn btn-ghost btn-sm" href="#/learn" style="color:#4a3c20;border-color:#c3b391">فصل‌ها</a></div>' +
+        '<div class="page-foot"><span>کدکده</span><span>' + fa(index + 1) + " / " + fa(total) + "</span></div></div>"
+      );
+    }
+    const ch = page.ch;
+    const v = sectionView(ch, page.i);
+    const key = ch.id + ":" + page.i;
+    if (bookEditing) {
+      return (
+        '<div class="book-page" id="book-page"><div class="page-tag"><span>' + ch.icon + " " + esc(ch.title) + "</span><span>حالت ویرایش</span></div>" +
+        '<input class="book-edit-title" id="book-title" value="' + esc(v.title) + '">' +
+        '<textarea id="book-body" rows="8">' + esc(v.body) + "</textarea>" +
+        '<textarea id="book-tip" rows="2" style="margin-top:8px">' + esc(v.tip) + "</textarea>" +
+        '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">' +
+        '<button class="btn btn-ghost btn-sm" data-book-cancel type="button" style="color:#4a3c20;border-color:#c3b391">انصراف</button>' +
+        '<button class="btn btn-primary btn-sm" data-book-save="' + index + '" data-book-key="' + key + '" type="button">ذخیره تغییرات</button></div>' +
+        '<div class="page-foot"><span>' + fa(index + 1) + " / " + fa(total) + "</span><span>" + esc(ch.tag) + "</span></div></div>"
+      );
+    }
+    return (
+      '<div class="book-page flip" id="book-page"><div class="page-tag"><span>' + ch.icon + " " + esc(ch.title) + "</span><span>" + esc(ch.tag) + "</span></div>" +
+      "<h2>" + esc(v.title) + "</h2>" +
+      '<div class="chapter-label">' + fa(CURRICULUM.findIndex((c) => c.id === ch.id) + 1) + " — " + esc(ch.title) + "</div>" +
+      v.body.split("\n").filter(Boolean).map((par) => "<p>" + esc(par) + "</p>").join("") +
+      '<div class="page-code"><code>' + esc(ch.sections[page.i].code) + "</code></div>" +
+      (v.tip ? '<div class="page-tip"><b>نکته: </b>' + esc(v.tip) + "</div>" : "") +
+      '<div class="page-foot"><span>کدکده</span><span>' + fa(index + 1) + " / " + fa(total) + "</span></div></div>"
+    );
+  }
+
+  VIEWS.book = function (param) {
+    const pages = bookPages();
+    const n = parseInt(param, 10);
+    const index = Number.isFinite(n) ? clamp(n, 0, pages.length - 1) : 0;
+    const page = pages[index];
+    const prev = index > 0 ? "#/book/" + (index - 1) : null;
+    const next = index < pages.length - 1 ? "#/book/" + (index + 1) : null;
+    return layout(
+      '<div class="book-toolbar"><div><span class="tag">کتاب آموزشی</span>' +
+      '<h2 style="font-size:clamp(20px,2.6vw,26px);margin-top:10px">صفر تا صد جاوااسکریپت</h2>' +
+      '<p style="color:var(--muted);font-size:12.5px;margin-top:6px">' + fa(pages.length) + " صفحه — قابل ویرایش و ذخیره روی همین دستگاه</p></div>" +
+      '<div class="group"><button class="btn btn-ghost btn-sm" data-book-edit type="button">' + (bookEditing ? "✔ پایان ویرایش" : "✏️ ویرایش کتاب") + "</button>" +
+      '<button class="btn btn-ghost btn-sm" data-book-reset type="button">بازنشانی متن‌ها</button></div></div>' +
+      '<div class="book-stage">' + bookPageHTML(page, index, pages.length) + "</div>" +
+      '<div class="book-controls">' +
+      (prev ? '<a class="btn btn-ghost btn-sm" href="' + prev + '">صفحه قبل</a>' : '<button class="btn btn-ghost btn-sm" disabled>صفحه قبل</button>') +
+      '<span class="pager">' + fa(index + 1) + " / " + fa(pages.length) + "</span>" +
+      (next ? '<a class="btn btn-primary btn-sm" href="' + next + '">صفحه بعد</a>' : '<button class="btn btn-primary btn-sm" disabled>پایان</button>') +
+      "</div>"
+    );
+  };
+
+  VIEWS.book.after = function () {
+    setTimeout(() => {
+      const el = $("#book-page");
+      if (el) el.classList.remove("flip");
+    }, 40);
+  };
+
+  /* ---------------- games hub ---------------- */
+  VIEWS.games = function () {
+    return layout(
+      '<div class="section-head" style="margin-top:6px"><div><h2>بازی‌های تعاملی</h2><p>هر بازی مهارت دیگری را تمرین می‌دهد</p></div>' +
+      '<a class="link" href="#/learn">برگشت به درس‌ها →</a></div>' +
+      '<div class="games">' +
+      gameCard({ href: "#/games/mole", emoji: "🐹", title: "ضربه به خال", desc: "کلیدواژه‌های جاوااسکریپت را سریع بزن و از خال‌های تقلبی (باگ) دوری کن. سه مرحله با سرعت‌های مختلف.", best: Math.max(state.best.mole[1] || 0, state.best.mole[2] || 0, state.best.mole[3] || 0), accent: "#22d3ee" }) +
+      gameCard({ href: "#/games/quiz", emoji: "🧠", title: "مسابقه کد", desc: "ده سؤال تصادفی از همه فصل‌ها؛ در زمان محدود جواب بده و رکورد بزن.", best: state.best.quiz, accent: "#8b5cf6" }) +
+      gameCard({ href: "#/games/match", emoji: "🧩", title: "تطبیق خروجی", desc: "هر قطعه کد را به خروجی درستش وصل کن. حافظه و دقت با هم!", best: state.best.match, accent: "#34d399" }) +
+      "</div>" +
+      '<div class="section-head"><div><h2>چطور امتیاز بگیرم؟</h2><p>هر فعالیت امتیاز تجربه (XP) دارد و سطحت را بالا می‌برد</p></div></div>' +
+      '<div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">' +
+      '<div class="stat"><div class="top"><span>خواندن هر درس</span><span>📖</span></div><b>+۵</b></div>' +
+      '<div class="stat"><div class="top"><span>اتمام فصل</span><span>✅</span></div><b>+۲۰</b></div>' +
+      '<div class="stat"><div class="top"><span>پاسخ درست آزمون</span><span>🧠</span></div><b>+۱۲</b></div>' +
+      '<div class="stat"><div class="top"><span>هر امتیاز بازی</span><span>🎮</span></div><b>+۱</b></div>' +
+      "</div>"
+    );
+  };
+
+  /* ---------------- profile ---------------- */
+  VIEWS.profile = function () {
+    const p = state.profile;
+    const bestMole = Math.max(state.best.mole[1] || 0, state.best.mole[2] || 0, state.best.mole[3] || 0);
+    return layout(
+      '<div class="section-head" style="margin-top:6px"><div><h2>پروفایل من</h2><p>پیشرفت و رکوردهای تو</p></div></div>' +
+      '<div class="profile-grid">' +
+      '<div class="profile-card glass"><div class="profile-avatar">' + p.avatar + "</div>" +
+      "<h2>" + esc(p.name) + "</h2><div class=\"mail\">" + (p.email ? esc(p.email) : "بدون ایمیل") + "</div>" +
+      '<div class="lvl-ring"><b>' + fa(level()) + '</b><div style="flex:1;text-align:start"><span>سطح ' + fa(level()) + " — " + fa(state.xp) + " XP</span>" +
+      '<div class="progress" style="margin-top:8px"><i style="width:' + levelPct() + '%"></i></div>' +
+      '<span style="font-size:10.5px">' + fa(120 - (state.xp % 120)) + " امتیاز تا سطح بعد</span></div></div>" +
+      '<div style="display:flex;gap:8px;margin-top:16px"><a class="btn btn-primary btn-sm" style="flex:1" href="#/learn">ادامه یادگیری</a>' +
+      '<button class="btn btn-ghost btn-sm" data-logout type="button">خروج</button></div></div>' +
+      '<div class="glass card-pad">' +
+      '<h3 style="font-size:16px;margin-bottom:6px">آمار من</h3>' +
+      '<div class="list-row"><span>فصل‌های تکمیل‌شده</span><span class="val">' + fa(doneCount()) + " / " + fa(CURRICULUM.length) + "</span></div>" +
+      '<div class="list-row"><span>درس‌های خوانده‌شده</span><span class="val">' + fa(learnedSections()) + " / " + fa(totalSections()) + "</span></div>" +
+      '<div class="list-row"><span>رکورد ضربه به خال</span><span class="val">' + (bestMole ? fa(bestMole) : "—") + "</span></div>" +
+      '<div class="list-row"><span>رکورد مسابقه کد</span><span class="val">' + (state.best.quiz ? fa(state.best.quiz) : "—") + "</span></div>" +
+      '<div class="list-row"><span>رکورد تطبیق خروجی</span><span class="val">' + (state.best.match ? fa(state.best.match) : "—") + "</span></div>" +
+      '<div class="list-row"><span>ویرایش‌های کتاب</span><span class="val">' + fa(Object.keys(state.book).length) + "</span></div>" +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px">' +
+      '<button class="btn btn-ghost btn-sm" data-reset-progress type="button">صفر کردن پیشرفت</button>' +
+      '<a class="btn btn-ghost btn-sm" href="#/book">📘 کتاب</a>' +
+      '<a class="btn btn-ghost btn-sm" href="#/games">🎮 بازی‌ها</a></div>' +
+      "</div></div>"
+    );
+  };
+
+  /* ---------------- game timers ---------------- */
+  let gTimeouts = [];
+  let gIntervals = [];
+  function after(fn, ms) { const id = setTimeout(fn, ms); gTimeouts.push(id); return id; }
+  function every(fn, ms) { const id = setInterval(fn, ms); gIntervals.push(id); return id; }
+  function clearGameTimers() {
+    gTimeouts.forEach(clearTimeout);
+    gIntervals.forEach(clearInterval);
+    gTimeouts = [];
+    gIntervals = [];
+  }
+
+  /* ---------------- whack-a-mole ---------------- */
+  VIEWS.mole = function () {
+    const best = (id) => state.best.mole[id] || 0;
+    return layout(
+      '<div class="game-shell glass">' +
+      '<div class="game-top"><div><span class="tag">بازی ۱</span>' +
+      '<h1 style="margin-top:8px">🐹 ضربه به خال</h1>' +
+      '<div class="sub">کلیدواژه‌های جاوااسکریپت را بزن؛ به باگ‌ها (🐞) دست نزن.</div></div>' +
+      '<a class="btn btn-ghost btn-sm" href="#/games">بازگشت به بازی‌ها</a></div>' +
+      '<div class="stage-picker" id="stage-picker">' +
+      MOLE_STAGES.map((s) =>
+        '<button class="stage-btn' + (s.id === 1 ? " active" : "") + '" data-stage="' + s.id + '" type="button">' +
+        "<b>مرحله " + fa(s.id) + " — " + s.name + "</b>" +
+        "<small>" + fa(s.time) + " ثانیه — " + fa(s.lives) + " جان — رکورد: " + (best(s.id) ? fa(best(s.id)) : "—") + "</small></button>"
+      ).join("") +
+      "</div>" +
+      '<div class="hud">' +
+      '<div class="item"><span>امتیاز</span><b id="mole-score">۰</b></div>' +
+      '<div class="item"><span>زمان</span><b id="mole-time">۴۰</b></div>' +
+      '<div class="item"><span>جان</span><b id="mole-lives">♥♥♥</b></div>' +
+      '<div class="item"><span>کمبو</span><b id="mole-combo">×۱</b></div>' +
+      "</div>" +
+      '<div style="text-align:center;margin-bottom:16px"><button class="btn btn-primary" id="mole-start" type="button">شروع بازی ▶</button></div>' +
+      '<div class="mole-grid" id="mole-grid"></div>' +
+      '<div id="mole-msg"></div>' +
+      '<p style="color:var(--dim);font-size:11.5px;text-align:center;margin-top:16px">هر ضربه درست ۱۰ امتیاز × ضریب مرحله × کمبو می‌دهد. باگ‌ها یک جان کم می‌کنند.</p>' +
+      "</div>"
+    );
+  };
+
+  VIEWS.mole.after = function () {
+    const grid = $("#mole-grid");
+    if (!grid) return;
+    const scoreEl = $("#mole-score"), timeEl = $("#mole-time"), livesEl = $("#mole-lives"), comboEl = $("#mole-combo"), msg = $("#mole-msg"), startBtn = $("#mole-start");
+    let stage = MOLE_STAGES[0];
+    let running = false, score = 0, lives = stage.lives, combo = 1, timeLeft = stage.time;
+
+    function paintHud() {
+      scoreEl.textContent = fa(score);
+      timeEl.textContent = fa(Math.max(0, timeLeft));
+      livesEl.textContent = lives > 0 ? "♥".repeat(lives) : "—";
+      comboEl.textContent = "×" + fa(combo);
+    }
+    function resetGrid() {
+      grid.innerHTML = Array.from({ length: 9 }, (_, i) => '<button class="mole-hole" data-hole="' + i + '" type="button" aria-label="خانه ' + fa(i + 1) + '"></button>').join("");
+    }
+    function floatIn(hole, text, color) {
+      const s = document.createElement("span");
+      s.className = "floating-score";
+      s.textContent = text;
+      s.style.color = color;
+      s.style.insetInlineStart = "50%";
+      s.style.top = "10px";
+      s.style.transform = "translateX(-50%)";
+      hole.appendChild(s);
+      setTimeout(() => s.remove(), 760);
+    }
+    function spawn() {
+      if (!running) return;
+      const holes = $$(".mole-hole", grid);
+      if (!holes.length) return;
+      const hole = pick(holes);
+      if (hole.dataset.kind) { after(spawn, 120); return; }
+      const isBug = Math.random() < stage.bug;
+      const label = isBug ? "🐞" : pick(MOLE_LABELS);
+      hole.dataset.kind = isBug ? "bug" : "kw";
+      hole.dataset.value = label;
+      hole.innerHTML = '<span class="mole' + (isBug ? " bug" : "") + '">' + esc(label) + "</span>";
+      after(() => {
+        if (hole.dataset.kind) {
+          hole.innerHTML = "";
+          hole.dataset.kind = "";
+          combo = 1;
+          paintHud();
+        }
+      }, Math.round(stage.spawn * 0.82));
+      after(spawn, stage.spawn);
+    }
+    function end() {
+      if (!running) return;
+      running = false;
+      clearGameTimers();
+      const previous = state.best.mole[stage.id] || 0;
+      const isNew = score > previous;
+      state.best.mole[stage.id] = Math.max(previous, score);
+      saveState();
+      const xp = Math.round(score / 10);
+      if (xp) addXp(xp, "ضربه به خال");
+      grid.innerHTML = "";
+      startBtn.disabled = false;
+      startBtn.textContent = "بازی دوباره ▶";
+      msg.innerHTML =
+        '<div class="game-over"><div class="big">' + (isNew ? "🏆" : score >= 60 ? "🎉" : "💪") + "</div>" +
+        "<h3>" + (isNew ? "رکورد جدید!" : "پایان بازی") + "</h3>" +
+        "<p>امتیاز: <b>" + fa(score) + "</b> — رکورد مرحله «" + stage.name + "»: " + fa(state.best.mole[stage.id]) + "</p>" +
+        '<div class="row"><button class="btn btn-primary btn-sm" id="mole-again" type="button">بازی دوباره</button>' +
+        '<a class="btn btn-ghost btn-sm" href="#/games">بازی‌های دیگر</a></div></div>';
+      const again = $("#mole-again");
+      if (again) again.addEventListener("click", start);
+      $$("#stage-picker .stage-btn").forEach((b) => {
+        const s = MOLE_STAGES.find((x) => x.id === +b.dataset.stage);
+        b.querySelector("small").textContent = fa(s.time) + " ثانیه — " + fa(s.lives) + " جان — رکورد: " + (state.best.mole[s.id] ? fa(state.best.mole[s.id]) : "—");
+      });
+      syncChrome();
+    }
+    function start() {
+      clearGameTimers();
+      running = true;
+      score = 0;
+      lives = stage.lives;
+      combo = 1;
+      timeLeft = stage.time;
+      msg.innerHTML = "";
+      resetGrid();
+      paintHud();
+      startBtn.disabled = true;
+      startBtn.textContent = "در حال بازی…";
+      every(() => {
+        timeLeft--;
+        paintHud();
+        if (timeLeft <= 0) end();
+      }, 1000);
+      spawn();
+    }
+
+    grid.addEventListener("click", (e) => {
+      const hole = e.target.closest(".mole-hole");
+      if (!hole || !running) return;
+      const kind = hole.dataset.kind;
+      if (!kind) {
+        combo = 1;
+        paintHud();
+        return;
+      }
+      const isBug = kind === "bug";
+      hole.dataset.kind = "";
+      hole.innerHTML = "";
+      if (isBug) {
+        lives--;
+        combo = 1;
+        score = Math.max(0, score - 15);
+        floatIn(hole, "‎−۱۵", "#fb7185");
+        if (lives <= 0) { paintHud(); end(); return; }
+      } else {
+        const gain = Math.round(10 * stage.mult * combo);
+        score += gain;
+        combo = Math.min(5, combo + 1);
+        floatIn(hole, "+" + fa(gain), "#6ee7b7");
+      }
+      paintHud();
+    });
+
+    $$("#stage-picker .stage-btn").forEach((b) =>
+      b.addEventListener("click", () => {
+        if (running) return;
+        stage = MOLE_STAGES.find((s) => s.id === +b.dataset.stage) || MOLE_STAGES[0];
+        $$("#stage-picker .stage-btn").forEach((x) => x.classList.toggle("active", x === b));
+        score = 0;
+        lives = stage.lives;
+        combo = 1;
+        timeLeft = stage.time;
+        msg.innerHTML = "";
+        resetGrid();
+        paintHud();
+        startBtn.disabled = false;
+        startBtn.textContent = "شروع مرحله " + fa(stage.id) + " ▶";
+      })
+    );
+
+    startBtn.addEventListener("click", start);
+    resetGrid();
+    paintHud();
+  };
+
+  /* ---------------- quiz rush ---------------- */
+  function shuffleQuestion(q) {
+    const opts = q.options.map((t, i) => ({ t: t, ok: i === q.answer }));
+    const mixed = shuffle(opts);
+    return { q: q.q, options: mixed.map((o) => o.t), answer: mixed.findIndex((o) => o.ok), explain: q.explain };
+  }
+
+  VIEWS.quiz = function () {
+    return layout(
+      '<div class="game-shell glass">' +
+      '<div class="game-top"><div><span class="tag">بازی ۲</span>' +
+      '<h1 style="margin-top:8px">🧠 مسابقه کد</h1>' +
+      '<div class="sub">۱۰ سؤال تصادفی از همه فصل‌ها — هر پاسخ درست ۸ امتیاز تجربه</div></div>' +
+      '<a class="btn btn-ghost btn-sm" href="#/games">بازگشت به بازی‌ها</a></div>' +
+      '<div class="hud"><div class="item"><span>بهترین رکورد</span><b>' + (state.best.quiz ? fa(state.best.quiz) : "—") + "</b></div>" +
+      '<div class="item"><span>تعداد سؤال</span><b>۱۰</b></div>' +
+      '<div class="item"><span>سطح</span><b>' + fa(level()) + "</b></div></div>" +
+      '<div class="quiz-box" style="text-align:center;padding:26px 10px">' +
+      '<div style="font-size:46px;margin-bottom:10px">🎯</div>' +
+      '<h3 style="font-size:19px">آماده‌ای؟</h3>' +
+      '<p style="color:var(--muted);font-size:13px;line-height:1.9;margin:8px 0 18px">سؤال‌ها از تمام فصل‌ها انتخاب می‌شوند. هر پاسخ درست ۱۰ امتیاز بازی می‌دهد.</p>' +
+      '<button class="btn btn-primary" id="quiz-start" type="button">شروع مسابقه ▶</button></div>' +
+      "</div>"
+    );
+  };
+
+  VIEWS.quiz.after = function () {
+    const btn = $("#quiz-start");
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      const pool = shuffle(CURRICULUM.reduce((all, ch) => all.concat(ch.quiz), [])).slice(0, 10).map(shuffleQuestion);
+      runQuiz(pool, {
+        title: "مسابقه کد",
+        sub: "۱۰ سؤال تصادفی از همه فصل‌ها",
+        xpPer: 8,
+        passPct: 50,
+        onFinish: (r) => {
+          const gameScore = r.correct * 10;
+          if (gameScore > (state.best.quiz || 0)) {
+            state.best.quiz = gameScore;
+            saveState();
+            toast("رکورد جدید مسابقه: " + fa(gameScore), "ok");
+          }
+          render();
+        }
+      });
+    });
+  };
+
+  /* ---------------- code match ---------------- */
+  VIEWS.match = function () {
+    return layout(
+      '<div class="game-shell glass">' +
+      '<div class="game-top"><div><span class="tag">بازی ۳</span>' +
+      '<h1 style="margin-top:8px">🧩 تطبیق خروجی</h1>' +
+      '<div class="sub">هر قطعه کد را به خروجی درستش وصل کن</div></div>' +
+      '<a class="btn btn-ghost btn-sm" href="#/games">بازگشت به بازی‌ها</a></div>' +
+      '<div class="hud">' +
+      '<div class="item"><span>جفت‌های پیدا‌شده</span><b id="match-found">۰ / ۵</b></div>' +
+      '<div class="item"><span>حرکت‌ها</span><b id="match-moves">۰</b></div>' +
+      '<div class="item"><span>رکورد</span><b>' + (state.best.match ? fa(state.best.match) : "—") + "</b></div>" +
+      "</div>" +
+      '<div class="match-head"><span>قطعه کد</span><span>خروجی</span></div>' +
+      '<div class="match-grid" id="match-grid"></div>' +
+      '<div id="match-msg"></div>' +
+      '<div style="text-align:center;margin-top:18px"><button class="btn btn-ghost btn-sm" data-match-again type="button">بازی جدید</button></div>' +
+      "</div>"
+    );
+  };
+
+  VIEWS.match.after = function () {
+    const grid = $("#match-grid");
+    if (!grid) return;
+    const chosen = shuffle(MATCH_PAIRS).slice(0, 5).map((p, i) => ({ code: p.code, out: p.out, id: i }));
+    const left = shuffle(chosen);
+    const right = shuffle(chosen);
+    grid.innerHTML =
+      '<div class="match-col">' + left.map((c) => '<button class="match-card" data-side="l" data-id="' + c.id + '" type="button">' + esc(c.code) + "</button>").join("") + "</div>" +
+      '<div class="match-col">' + right.map((c) => '<button class="match-card" data-side="r" data-id="' + c.id + '" type="button">' + esc(c.out) + "</button>").join("") + "</div>";
+
+    let selected = null;
+    let moves = 0;
+    let found = 0;
+
+    function paint() {
+      $("#match-found").textContent = fa(found) + " / ۵";
+      $("#match-moves").textContent = fa(moves);
+    }
+
+    function finish() {
+      const score = Math.max(10, 100 - Math.max(0, moves - 5) * 6);
+      const isNew = score > (state.best.match || 0);
+      state.best.match = Math.max(state.best.match || 0, score);
+      saveState();
+      addXp(Math.round(score / 10), "تطبیق خروجی");
+      $("#match-msg").innerHTML =
+        '<div class="game-over"><div class="big">' + (isNew ? "🏆" : "🎉") + "</div>" +
+        "<h3>" + (isNew ? "رکورد جدید!" : "همه جفت‌ها پیدا شد") + "</h3>" +
+        "<p>امتیاز: <b>" + fa(score) + "</b> — در " + fa(moves) + " حرکت</p>" +
+        '<div class="row"><button class="btn btn-primary btn-sm" data-match-again type="button">بازی جدید</button>' +
+        '<a class="btn btn-ghost btn-sm" href="#/games">بازی‌های دیگر</a></div></div>';
+      syncChrome();
+    }
+
+    grid.addEventListener("click", (e) => {
+      if (e.target.closest("[data-match-again]")) { render(); return; }
+      const card = e.target.closest(".match-card");
+      if (!card || card.classList.contains("locked")) return;
+      if (card.dataset.side === "l") {
+        if (selected) selected.classList.remove("sel");
+        selected = card;
+        card.classList.add("sel");
+        return;
+      }
+      if (!selected) { toast("اول یک قطعه کد را انتخاب کن"); return; }
+      moves++;
+      if (selected.dataset.id === card.dataset.id) {
+        selected.classList.remove("sel");
+        selected.classList.add("locked");
+        card.classList.add("locked");
+        selected = null;
+        found++;
+        paint();
+        if (found === 5) finish();
+        return;
+      }
+      const a = selected;
+      const b = card;
+      selected = null;
+      a.classList.add("bad");
+      b.classList.add("bad");
+      setTimeout(() => { a.classList.remove("bad", "sel"); b.classList.remove("bad"); }, 400);
+      paint();
+    });
+
+    $("#match-msg").addEventListener("click", (e) => {
+      if (e.target.closest("[data-match-again]")) render();
+    });
+
+    paint();
+  };
+
+  /* ---------------- background canvas ---------------- */
+  function initBackground() {
+    const canvas = $("#bg-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let w = 0, h = 0, dots = [];
+
+    function resize() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      canvas.style.width = w + "px";
+      canvas.style.height = h + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.min(64, Math.max(24, Math.round(w / 26)));
+      dots = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: (Math.random() - 0.5) * 0.22,
+        r: Math.random() * 1.7 + 0.6
+      }));
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      for (let i = 0; i < dots.length; i++) {
+        const d = dots[i];
+        d.x += d.vx;
+        d.y += d.vy;
+        if (d.x < -20) d.x = w + 20;
+        if (d.x > w + 20) d.x = -20;
+        if (d.y < -20) d.y = h + 20;
+        if (d.y > h + 20) d.y = -20;
+        ctx.beginPath();
+        ctx.fillStyle = i % 3 === 0 ? "rgba(34,211,238,.55)" : "rgba(139,92,246,.5)";
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fill();
+        for (let j = i + 1; j < dots.length; j++) {
+          const o = dots[j];
+          const dx = d.x - o.x, dy = d.y - o.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.strokeStyle = "rgba(139,92,246," + (0.13 * (1 - dist / 130)).toFixed(3) + ")";
+            ctx.lineWidth = 1;
+            ctx.moveTo(d.x, d.y);
+            ctx.lineTo(o.x, o.y);
+            ctx.stroke();
+          }
+        }
+      }
+      if (!reduce) requestAnimationFrame(draw);
+    }
+
+    window.addEventListener("resize", resize);
+    resize();
+    draw();
+  }
+
+  /* ---------------- three.js hero ---------------- */
+  function initHero3D() {
+    const canvas = $("#hero3d");
+    if (!canvas) return;
+    const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error("three-timeout")), 3200));
+    Promise.race([import("https://unpkg.com/three@0.160.0/build/three.module.js"), timeout])
+      .then((THREE) => buildHero3D(THREE, canvas))
+      .catch(() => drawHeroFallback(canvas));
+  }
+
+  function buildHero3D(THREE, canvas) {
+    if (!document.body.contains(canvas)) return;
+    let w = canvas.clientWidth || 600;
+    let h = canvas.clientHeight || 210;
+    const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    renderer.setSize(w, h, false);
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(50, w / h, 0.1, 100);
+    camera.position.z = 4.4;
+    const wire = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(1.35, 1),
+      new THREE.MeshBasicMaterial({ color: 0x8b5cf6, wireframe: true, transparent: true, opacity: 0.8 })
+    );
+    const inner = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(0.8, 0),
+      new THREE.MeshBasicMaterial({ color: 0x22d3ee, wireframe: true, transparent: true, opacity: 0.6 })
+    );
+    scene.add(wire);
+    scene.add(inner);
+    const count = 90;
+    const positions = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      const r = 2.2 + Math.random() * 1.7;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+      positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+      positions[i * 3 + 2] = r * Math.cos(phi);
+    }
+    const pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    const points = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0x67e8f9, size: 0.045, transparent: true, opacity: 0.85 }));
+    scene.add(points);
+
+    let mx = 0, my = 0;
+    canvas.addEventListener("pointermove", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      mx = (e.clientX - rect.left) / rect.width - 0.5;
+      my = (e.clientY - rect.top) / rect.height - 0.5;
+    });
+    function onResize() {
+      if (!document.body.contains(canvas)) return;
+      w = canvas.clientWidth || w;
+      h = canvas.clientHeight || h;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+    }
+    window.addEventListener("resize", onResize);
+
+    let raf = 0;
+    function loop() {
+      if (!document.body.contains(canvas)) {
+        cancelAnimationFrame(raf);
+        window.removeEventListener("resize", onResize);
+        renderer.dispose();
+        return;
+      }
+      const t = performance.now() / 1000;
+      wire.rotation.y = t * 0.45 + mx * 0.7;
+      wire.rotation.x = t * 0.2 + my * 0.45;
+      inner.rotation.y = -t * 0.6;
+      inner.rotation.x = t * 0.3;
+      points.rotation.y = t * 0.08;
+      camera.position.x += (mx * 0.7 - camera.position.x) * 0.05;
+      camera.position.y += (-my * 0.5 - camera.position.y) * 0.05;
+      camera.lookAt(0, 0, 0);
+      renderer.render(scene, camera);
+      raf = requestAnimationFrame(loop);
+    }
+    loop();
+  }
+
+  function drawHeroFallback(canvas) {
+    if (!document.body.contains(canvas)) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const w = canvas.clientWidth || 600;
+    const h = canvas.clientHeight || 210;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.scale(dpr, dpr);
+    const angles = Array.from({ length: 14 }, (_, i) => (i / 14) * Math.PI * 2);
+    function frame(t) {
+      if (!document.body.contains(canvas)) return;
+      ctx.clearRect(0, 0, w, h);
+      const cx = w / 2, cy = h / 2;
+      const r = Math.min(w, h) * 0.3;
+      const rot = t / 2400;
+      const pts = angles.map((a) => [cx + Math.cos(a + rot) * r, cy + Math.sin(a + rot) * r * 0.82]);
+      ctx.strokeStyle = "rgba(139,92,246,.85)";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1])));
+      ctx.closePath();
+      ctx.stroke();
+      ctx.fillStyle = "rgba(34,211,238,.9)";
+      pts.forEach((p) => {
+        ctx.beginPath();
+        ctx.arc(p[0], p[1], 2, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------------- actions ---------------- */
+  function toggleSection(key) {
+    const parts = key.split(":");
+    const chId = parts[0];
+    const idx = parseInt(parts[1], 10);
+    const ch = chapterById(chId);
+    if (!ch || !Number.isFinite(idx)) return;
+    const p = state.progress[chId] || (state.progress[chId] = {});
+    if (!Array.isArray(p.sections)) p.sections = [];
+    const at = p.sections.indexOf(idx);
+    if (at === -1) {
+      p.sections.push(idx);
+      saveState();
+      addXp(5, "درس «" + ch.sections[idx].title + "»");
+    } else {
+      p.sections.splice(at, 1);
+      saveState();
+      syncChrome();
+    }
+    render();
+  }
+
+  function finishChapter(chId) {
+    const ch = chapterById(chId);
+    if (!ch) return;
+    const p = state.progress[chId] || (state.progress[chId] = {});
+    if (p.done) {
+      p.done = false;
+      saveState();
+      render();
+      return;
+    }
+    p.done = true;
+    saveState();
+    addXp(20, "فصل «" + ch.title + "»");
+    render();
+  }
+
+  function saveBookPage(key, index) {
+    const title = $("#book-title");
+    const body = $("#book-body");
+    const tip = $("#book-tip");
+    if (!title || !body || !tip) return;
+    state.book[key] = {
+      title: title.value.trim() || chapterById(key.split(":")[0]).sections[+key.split(":")[1]].title,
+      body: body.value.trim(),
+      tip: tip.value.trim()
+    };
+    saveState();
+    bookEditing = false;
+    toast("متن کتاب ذخیره شد", "ok");
+    location.hash = "#/book/" + index;
+    render();
+  }
+
+  function resetBook() {
+    if (!Object.keys(state.book).length) { toast("ویرایشی وجود ندارد"); return; }
+    if (!window.confirm("همه تغییرهای متنی کتاب حذف شود؟")) return;
+    state.book = {};
+    saveState();
+    bookEditing = false;
+    render();
+    toast("کتاب به حالت اولیه برگشت", "ok");
+  }
+
+  function copyCode(text) {
+    const ok = () => toast("کد کپی شد", "ok");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok).catch(() => fallbackCopy(text, ok));
+    } else {
+      fallbackCopy(text, ok);
+    }
+  }
+
+  function fallbackCopy(text, ok) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); ok(); } catch (e) { toast("کپی ممکن نشد", "err"); }
+    ta.remove();
+  }
+
+  function bindGlobal() {
+    document.addEventListener("click", (e) => {
+      const copy = e.target.closest("[data-copy]");
+      if (copy) { copyCode(copy.dataset.copy); return; }
+      const mark = e.target.closest("[data-mark]");
+      if (mark) { toggleSection(mark.dataset.mark); return; }
+      const quiz = e.target.closest("[data-quiz]");
+      if (quiz) { startChapterQuiz(quiz.dataset.quiz); return; }
+      const fin = e.target.closest("[data-finish]");
+      if (fin) { finishChapter(fin.dataset.finish); return; }
+      const edit = e.target.closest("[data-book-edit]");
+      if (edit) { bookEditing = !bookEditing; render(); return; }
+      const cancel = e.target.closest("[data-book-cancel]");
+      if (cancel) { bookEditing = false; render(); return; }
+      const save = e.target.closest("[data-book-save]");
+      if (save) { saveBookPage(save.dataset.bookKey, save.dataset.bookSave); return; }
+      const reset = e.target.closest("[data-book-reset]");
+      if (reset) { resetBook(); return; }
+      const logout = e.target.closest("[data-logout]");
+      if (logout) {
+        state.profile = null;
+        saveState();
+        location.hash = "#/login";
+        return;
+      }
+      const rp = e.target.closest("[data-reset-progress]");
+      if (rp) {
+        if (!window.confirm("همه پیشرفت و رکوردها صفر شود؟")) return;
+        state.xp = 0;
+        state.progress = {};
+        state.best = { mole: { 1: 0, 2: 0, 3: 0 }, quiz: 0, match: 0 };
+        saveState();
+        render();
+        toast("پیشرفت صفر شد", "ok");
+        return;
+      }
+      if (e.target.closest("#avatar-btn")) { location.hash = "#/profile"; }
+    });
+  }
+
+  /* ---------------- boot ---------------- */
+  window.addEventListener("hashchange", () => {
+    clearGameTimers();
+    closeModal();
+    render();
+  });
+  window.addEventListener("beforeunload", () => clearGameTimers());
+
+  initBackground();
+  bindGlobal();
+  if (!location.hash) {
+    location.hash = state.profile ? "#/home" : "#/login";
+  } else {
+    render();
+  }
+})();
+</script>
+</body>
+</html>
